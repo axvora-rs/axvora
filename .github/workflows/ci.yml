@@ -94,7 +94,7 @@ jobs:
       - run: cargo clippy --workspace --all-features --lib --bins -- -D warnings
       - run: cargo test --workspace --all-features
       - run: cargo doc --workspace --all-features --no-deps
-      - run: cargo package --workspace --all-features --allow-dirty
+      - run: cargo package --list --workspace --all-features --allow-dirty
       - name: Ensure the minimal facade does not pull database drivers
         shell: bash
         run: |
