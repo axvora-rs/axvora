@@ -76,37 +76,6 @@ jobs:
           ref: main
           path: .ecosystem/enterprise
           persist-credentials: false
-      - name: Configure unpublished AXVORA dependencies
-        run: |
-          mkdir -p .cargo
-          cat > .cargo/config.toml <<'EOF'
-          [patch.crates-io]
-          axvora-api = { path = ".ecosystem/runtime/crates/axvora-api" }
-          axvora-ai = { path = ".ecosystem/ai/crates/axvora-ai" }
-          axvora-audit = { path = ".ecosystem/enterprise/crates/axvora-audit" }
-          axvora-auth = { path = ".ecosystem/identity/crates/axvora-auth" }
-          axvora-authz = { path = ".ecosystem/identity/crates/axvora-authz" }
-          axvora-calendar = { path = ".ecosystem/enterprise/crates/axvora-calendar" }
-          axvora-communication = { path = ".ecosystem/runtime/crates/axvora-communication" }
-          axvora-core = { path = ".ecosystem/foundation/crates/axvora-core" }
-          axvora-crypto = { path = ".ecosystem/crypto/crates/axvora-crypto" }
-          axvora-db = { path = ".ecosystem/data/crates/axvora-db" }
-          axvora-documents = { path = ".ecosystem/enterprise/crates/axvora-documents" }
-          axvora-flags = { path = ".ecosystem/enterprise/crates/axvora-flags" }
-          axvora-host = { path = ".ecosystem/runtime/crates/axvora-host" }
-          axvora-i18n = { path = ".ecosystem/enterprise/crates/axvora-i18n" }
-          axvora-integration = { path = ".ecosystem/storage/crates/axvora-integration" }
-          axvora-jobs = { path = ".ecosystem/messaging/crates/axvora-jobs" }
-          axvora-messaging = { path = ".ecosystem/messaging/crates/axvora-messaging" }
-          axvora-notifications = { path = ".ecosystem/enterprise/crates/axvora-notifications" }
-          axvora-query = { path = ".ecosystem/data/crates/axvora-query" }
-          axvora-resilience = { path = ".ecosystem/runtime/crates/axvora-resilience" }
-          axvora-observability = { path = ".ecosystem/runtime/crates/axvora-observability" }
-          axvora-storage = { path = ".ecosystem/storage/crates/axvora-storage" }
-          axvora-tenancy = { path = ".ecosystem/identity/crates/axvora-tenancy" }
-          axvora-transfer = { path = ".ecosystem/enterprise/crates/axvora-transfer" }
-          axvora-workflow = { path = ".ecosystem/enterprise/crates/axvora-workflow" }
-          EOF
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
           components: clippy, rustfmt

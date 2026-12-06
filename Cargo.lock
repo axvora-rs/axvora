@@ -443,6 +443,7 @@ dependencies = [
 [[package]]
 name = "axvora-ai"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/ai?branch=main#dfe5e1be060be167f9d607ea80b98530ed9cbfcb"
 dependencies = [
  "a2a-client-lf",
  "a2a-lf",
@@ -469,6 +470,7 @@ dependencies = [
 [[package]]
 name = "axvora-api"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/runtime?branch=main#8c1b8cbb1e9ff09329ec0aa6e4fd966105c682f1"
 dependencies = [
  "axum",
  "bytes",
@@ -482,6 +484,7 @@ dependencies = [
 [[package]]
 name = "axvora-audit"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/enterprise?branch=main#a9413be4fd67a85566d08bbf404272cfcb95b27c"
 dependencies = [
  "async-trait",
  "axvora-tenancy",
@@ -496,6 +499,7 @@ dependencies = [
 [[package]]
 name = "axvora-auth"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/identity?branch=main#5c1ed6d86ffbd2a3c55c978a30ca30063eff0f25"
 dependencies = [
  "async-trait",
  "aws-lc-rs",
@@ -514,6 +518,7 @@ dependencies = [
 [[package]]
 name = "axvora-authz"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/identity?branch=main#5c1ed6d86ffbd2a3c55c978a30ca30063eff0f25"
 dependencies = [
  "serde",
  "serde_json",
@@ -523,6 +528,7 @@ dependencies = [
 [[package]]
 name = "axvora-calendar"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/enterprise?branch=main#a9413be4fd67a85566d08bbf404272cfcb95b27c"
 dependencies = [
  "jiff 1.1.0",
  "serde",
@@ -547,6 +553,7 @@ dependencies = [
 [[package]]
 name = "axvora-communication"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/runtime?branch=main#8c1b8cbb1e9ff09329ec0aa6e4fd966105c682f1"
 dependencies = [
  "async-trait",
  "axvora-core",
@@ -560,6 +567,7 @@ dependencies = [
 [[package]]
 name = "axvora-core"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/foundation?branch=main#baf8c35e297c04ba5dcf3038fd293a1d81632cd7"
 dependencies = [
  "async-trait",
  "serde",
@@ -569,6 +577,7 @@ dependencies = [
 [[package]]
 name = "axvora-crypto"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/crypto?branch=main#1f68e504079510651d54fbabda0dfc101ab93216"
 dependencies = [
  "age",
  "age-core",
@@ -590,6 +599,7 @@ dependencies = [
 [[package]]
 name = "axvora-db"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/data?branch=main#279d944b31ddc1d10b65a2384e9b840bb5e4e0ac"
 dependencies = [
  "async-trait",
  "serde",
@@ -600,6 +610,7 @@ dependencies = [
 [[package]]
 name = "axvora-documents"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/enterprise?branch=main#a9413be4fd67a85566d08bbf404272cfcb95b27c"
 dependencies = [
  "serde",
  "serde_json",
@@ -609,6 +620,7 @@ dependencies = [
 [[package]]
 name = "axvora-flags"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/enterprise?branch=main#a9413be4fd67a85566d08bbf404272cfcb95b27c"
 dependencies = [
  "serde",
  "sha2 0.10.9",
@@ -618,6 +630,7 @@ dependencies = [
 [[package]]
 name = "axvora-host"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/runtime?branch=main#8c1b8cbb1e9ff09329ec0aa6e4fd966105c682f1"
 dependencies = [
  "axum",
  "axvora-api",
@@ -642,6 +655,7 @@ dependencies = [
 [[package]]
 name = "axvora-i18n"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/enterprise?branch=main#a9413be4fd67a85566d08bbf404272cfcb95b27c"
 dependencies = [
  "jiff 1.1.0",
  "serde",
@@ -651,6 +665,7 @@ dependencies = [
 [[package]]
 name = "axvora-integration"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/storage?branch=main#91bf027461c4ee6d233916f55f92ed27c2787740"
 dependencies = [
  "async-trait",
  "hmac 0.12.1",
@@ -665,6 +680,7 @@ dependencies = [
 [[package]]
 name = "axvora-jobs"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/messaging?branch=main#a9ecbb8a4809650bf4d64b740b73ceda13ea6f76"
 dependencies = [
  "async-trait",
  "axvora-tenancy",
@@ -682,6 +698,7 @@ dependencies = [
 [[package]]
 name = "axvora-messaging"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/messaging?branch=main#a9ecbb8a4809650bf4d64b740b73ceda13ea6f76"
 dependencies = [
  "async-trait",
  "axvora-tenancy",
@@ -697,6 +714,7 @@ dependencies = [
 [[package]]
 name = "axvora-notifications"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/enterprise?branch=main#a9413be4fd67a85566d08bbf404272cfcb95b27c"
 dependencies = [
  "async-trait",
  "jiff 1.1.0",
@@ -709,6 +727,7 @@ dependencies = [
 [[package]]
 name = "axvora-observability"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/runtime?branch=main#8c1b8cbb1e9ff09329ec0aa6e4fd966105c682f1"
 dependencies = [
  "getrandom 0.3.4",
  "jiff 1.1.0",
@@ -723,6 +742,7 @@ dependencies = [
 [[package]]
 name = "axvora-query"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/data?branch=main#279d944b31ddc1d10b65a2384e9b840bb5e4e0ac"
 dependencies = [
  "axvora-tenancy",
  "jiff 1.1.0",
@@ -735,6 +755,7 @@ dependencies = [
 [[package]]
 name = "axvora-resilience"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/runtime?branch=main#8c1b8cbb1e9ff09329ec0aa6e4fd966105c682f1"
 dependencies = [
  "thiserror 2.0.21",
  "tokio",
@@ -743,6 +764,7 @@ dependencies = [
 [[package]]
 name = "axvora-storage"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/storage?branch=main#91bf027461c4ee6d233916f55f92ed27c2787740"
 dependencies = [
  "async-trait",
  "axvora-integration",
@@ -763,6 +785,7 @@ dependencies = [
 [[package]]
 name = "axvora-tenancy"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/identity?branch=main#5c1ed6d86ffbd2a3c55c978a30ca30063eff0f25"
 dependencies = [
  "serde",
  "serde_json",
@@ -772,6 +795,7 @@ dependencies = [
 [[package]]
 name = "axvora-transfer"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/enterprise?branch=main#a9413be4fd67a85566d08bbf404272cfcb95b27c"
 dependencies = [
  "calamine",
  "csv",
@@ -785,6 +809,7 @@ dependencies = [
 [[package]]
 name = "axvora-workflow"
 version = "0.1.0"
+source = "git+https://github.com/axvora-rs/enterprise?branch=main#a9413be4fd67a85566d08bbf404272cfcb95b27c"
 dependencies = [
  "jiff 1.1.0",
  "serde",
