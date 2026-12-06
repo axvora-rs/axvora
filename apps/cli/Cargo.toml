@@ -1,0 +1,51 @@
+[package]
+name = "axvora-cli"
+version.workspace = true
+repository = "https://github.com/axvora-rs/axvora"
+documentation = "https://docs.rs/axvora-cli"
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+rust-version.workspace = true
+description = "Command-line developer tools for AXVORA."
+
+[[bin]]
+name = "axvora"
+path = "src/main.rs"
+doc = false
+
+[dependencies]
+clap.workspace = true
+axvora-core.workspace = true
+axvora-host.workspace = true
+axvora-db.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+toml.workspace = true
+toml_edit.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[[test]]
+name = "ai_status"
+path = "tests/ai_status.rs"
+required-features = ["ai-config"]
+
+[[test]]
+name = "service_extraction"
+path = "tests/service_extraction.rs"
+
+[features]
+default = []
+ai-config = ["axvora-host/ai-config"]
+sqlite = ["axvora-db/sqlite"]
+postgres = ["axvora-db/postgres"]
+mysql = ["axvora-db/mysql"]
+migrations = ["axvora-db/migrations"]
+sqlite-migrations = ["sqlite", "migrations"]
+postgres-migrations = ["postgres", "migrations"]
+mysql-migrations = ["mysql", "migrations"]
+
+[lints]
+workspace = true

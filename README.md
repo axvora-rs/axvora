@@ -60,7 +60,7 @@ curl http://localhost:8080/hello
 curl http://localhost:8080/health/live
 ```
 
-The minimal example demonstrates HTTP routing and service lifecycle without a database or message broker. See [`examples/minimal`](examples/minimal) for its actual listener configuration and source code.
+The minimal example demonstrates HTTP routing and service lifecycle without a database or message broker. Its source lives in the [integration repository](https://github.com/axvora-rs/integration/tree/main/examples/minimal).
 
 ### Explore the modular application and CLI
 
@@ -72,7 +72,7 @@ cargo run -p example-modular-monolith
 cargo run -p axvora-cli -- --help
 ```
 
-The [modular monolith example](examples/modular-monolith) demonstrates composing services with declared dependencies. The CLI exposes the commands available in your checkout; consult its help before using optional or newly introduced commands.
+The [modular monolith example](https://github.com/axvora-rs/integration/tree/main/examples/modular-monolith) demonstrates composing services with declared dependencies. The CLI exposes the commands available in your checkout; consult its help before using optional or newly introduced commands.
 
 ## Architecture
 
@@ -128,6 +128,7 @@ AXVORA is designed as a set of independently useful building blocks rather than 
 | Capability | Scope | Current maturity |
 | :--- | :--- | :--- |
 | **Core & Host** | Service registration, dependency validation, HTTP composition, lifecycle | Implemented foundation |
+| **Service Communication** | Typed requests, replaceable in-process and HTTP transports | Local handler dispatch and bounded authenticated HTTP calls; discovery remains pending |
 | **Configuration & CLI** | TOML, service catalog, graph diagnostics, database commands | Partial |
 | **HTTP & Query** | Problem Details, validation, pagination, conditional requests, filtering | Initial implementation |
 | **Data** | Named connections, provider registry, transactions, migrations, optional ORMs | Partial / experimental providers |
@@ -141,6 +142,8 @@ AXVORA is designed as a set of independently useful building blocks rather than 
 | **Observability & Resilience** | Tracing, metrics, health aggregation and resilience policies | Roadmap / active development |
 
 The table is a high-level orientation, not a production support matrix. Check the [implementation status](docs/implementation-status.md) for precise guarantees, test evidence and known limitations.
+
+Enable `service-communication` to inject a typed `ServiceClient` into services that declare its capability. Register typed handlers with `InProcessServiceTransportBuilder` for embedded calls, or add `service-http` to use the authenticated HTTP transport. Endpoint maps and bearer credentials are currently constructed in the application composition root; see [service communication](docs/architecture/service-communication.md).
 
 ## AXVORA Data
 
@@ -224,10 +227,10 @@ Follow [implementation-status.md](docs/implementation-status.md) for the actual 
 
 | Resource | Purpose |
 | :--- | :--- |
-| [Examples](examples/) | Minimal and modular application examples |
+| [Examples](https://github.com/axvora-rs/integration/tree/main/examples) | Minimal and modular application examples |
 | [Architecture](docs/architecture/) | Design decisions, contracts and boundaries |
 | [ADRs](docs/adr/) | Architectural decisions and trade-offs |
-| [Database documentation](docs/database/) | Provider capabilities, transactions and migrations |
+| [Database documentation](https://github.com/axvora-rs/data/tree/main/docs/database) | Provider capabilities, transactions and migrations |
 | [Engineering standards](docs/engineering/) | Quality requirements and development practices |
 | [Implementation status](docs/implementation-status.md) | Verified behavior, unfinished work and limitations |
 | [Agent instructions](AGENTS.md) | Repository conventions for coding agents and contributors |

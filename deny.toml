@@ -1,0 +1,42 @@
+[advisories]
+version = 2
+
+# Timeboxed exceptions. Every entry needs a matching register row with an
+# owner, expiry, and remediation in docs/engineering/quality-system.md (section
+# 12). Do not add an ignore without one.
+ignore = [
+  # Every ignored ID is matched against the live audit and the timeboxed
+  # register in docs/engineering/quality-system.md by the local Rust
+  # ecosystem coordinator's `security-check` command.
+  "RUSTSEC-2026-0374",
+  "RUSTSEC-2026-0543",
+]
+
+[graph]
+# Audit optional providers and transports, not only the default feature graph.
+all-features = true
+
+[licenses]
+version = 2
+allow = [
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "MIT",
+  "MIT-0",
+  "ISC",
+  "Zlib",
+  "BSD-3-Clause",
+  "Unicode-3.0",
+  "CDLA-Permissive-2.0",
+]
+confidence-threshold = 0.8
+
+[bans]
+multiple-versions = "warn"
+wildcards = "allow"
+highlight = "all"
+
+[sources]
+unknown-registry = "warn"
+unknown-git = "warn"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

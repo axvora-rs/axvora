@@ -1,0 +1,154 @@
+[package]
+name = "axvora"
+version.workspace = true
+repository = "https://github.com/axvora-rs/axvora"
+documentation = "https://docs.rs/axvora"
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+rust-version.workspace = true
+description = "A composable Rust application framework built on Axum."
+
+[dependencies]
+axum.workspace = true
+axvora-core.workspace = true
+axvora-host.workspace = true
+axvora-db.workspace = true
+axvora-api = { workspace = true, optional = true }
+axvora-query = { workspace = true, optional = true }
+axvora-auth = { workspace = true, optional = true }
+axvora-authz = { workspace = true, optional = true }
+axvora-ai = { workspace = true, optional = true }
+axvora-tenancy = { workspace = true, optional = true }
+axvora-messaging = { workspace = true, optional = true }
+axvora-jobs = { workspace = true, optional = true }
+axvora-storage = { workspace = true, optional = true }
+axvora-documents = { workspace = true, optional = true }
+axvora-transfer = { workspace = true, optional = true }
+axvora-audit = { workspace = true, optional = true }
+axvora-notifications = { workspace = true, optional = true }
+axvora-integration = { workspace = true, optional = true }
+axvora-workflow = { workspace = true, optional = true }
+axvora-calendar = { workspace = true, optional = true }
+axvora-communication = { workspace = true, optional = true }
+axvora-resilience = { workspace = true, optional = true }
+axvora-observability = { workspace = true, optional = true }
+axvora-flags = { workspace = true, optional = true }
+axvora-i18n = { workspace = true, optional = true }
+axvora-crypto = { workspace = true, optional = true }
+
+[features]
+default = []
+database = []
+sqlite = ["database", "axvora-db/sqlite"]
+postgres = ["database", "axvora-db/postgres"]
+mysql = ["database", "axvora-db/mysql"]
+sqlite-migrations = ["sqlite", "axvora-db/migrations"]
+postgres-migrations = ["postgres", "axvora-db/migrations"]
+mysql-migrations = ["mysql", "axvora-db/migrations"]
+api = ["dep:axvora-api"]
+query = ["dep:axvora-query"]
+auth = ["dep:axvora-auth"]
+auth-jwt = ["auth", "axvora-auth/jwt"]
+auth-ldap = ["auth", "axvora-auth/ldap"]
+auth-oidc-http = ["auth", "axvora-auth/oidc-http"]
+authz = ["dep:axvora-authz"]
+ai = ["dep:axvora-ai", "axvora-host/ai-config"]
+ai-provider-openai = ["ai", "axvora-ai/provider-openai"]
+ai-provider-ollama = ["ai", "axvora-ai/provider-ollama"]
+ai-mcp = ["ai", "axvora-ai/mcp"]
+ai-mcp-stdio = ["ai", "axvora-ai/mcp-stdio"]
+ai-mcp-streamable-http = ["ai", "axvora-ai/mcp-streamable-http"]
+ai-tools = ["ai", "axvora-ai/tools"]
+ai-tools-mcp = ["ai", "axvora-ai/tools-mcp"]
+ai-agents = ["ai", "axvora-ai/agents"]
+ai-multi-agent = ["ai-agents", "axvora-ai/multi-agent"]
+ai-a2a = ["ai", "axvora-ai/a2a"]
+ai-a2a-client = ["ai", "axvora-ai/a2a-client"]
+ai-a2a-server = ["ai", "axvora-ai/a2a-server"]
+ai-memory = ["ai", "axvora-ai/memory"]
+ai-memory-sqlite = ["ai", "axvora-ai/memory-sqlite"]
+ai-memory-postgres = ["ai", "axvora-ai/memory-postgres"]
+ai-embeddings = ["ai", "axvora-ai/embeddings"]
+ai-vector = ["ai-embeddings", "axvora-ai/vector"]
+ai-retrieval = ["ai-vector", "axvora-ai/retrieval"]
+ai-prompts = ["ai", "axvora-ai/prompts"]
+ai-structured-output = ["ai", "axvora-ai/structured-output"]
+ai-evaluation = ["ai", "axvora-ai/evaluation"]
+ai-telemetry = ["ai", "axvora-ai/telemetry"]
+ai-workflows = ["ai-agents", "axvora-ai/workflows"]
+tenancy = ["dep:axvora-tenancy"]
+security = ["api", "auth", "authz", "tenancy", "axvora-host/security"]
+csrf = ["axvora-host/csrf"]
+session = ["axvora-host/session"]
+messaging = ["dep:axvora-messaging"]
+messaging-sqlite = ["messaging", "axvora-messaging/sqlite"]
+messaging-postgres = ["messaging", "axvora-messaging/postgres"]
+messaging-mysql = ["messaging", "axvora-messaging/mysql"]
+messaging-redis = ["messaging", "axvora-messaging/redis"]
+jobs = ["dep:axvora-jobs"]
+jobs-sqlite = ["jobs", "axvora-jobs/sqlite"]
+jobs-postgres = ["jobs", "axvora-jobs/postgres"]
+jobs-mysql = ["jobs", "axvora-jobs/mysql"]
+storage = ["dep:axvora-storage"]
+storage-s3 = ["storage", "axvora-storage/s3"]
+storage-azure = ["storage", "axvora-storage/azure"]
+documents = ["dep:axvora-documents"]
+transfer = ["dep:axvora-transfer"]
+transfer-xlsx = ["transfer", "axvora-transfer/xlsx"]
+audit = ["dep:axvora-audit"]
+audit-sqlite = ["audit", "axvora-audit/sqlite"]
+audit-postgres = ["audit", "axvora-audit/postgres"]
+audit-mysql = ["audit", "axvora-audit/mysql"]
+notifications = ["dep:axvora-notifications"]
+notifications-smtp = ["notifications", "axvora-notifications/smtp"]
+integration = ["dep:axvora-integration"]
+workflow = ["dep:axvora-workflow"]
+calendar = ["dep:axvora-calendar"]
+service-communication = ["dep:axvora-communication", "axvora-host/service-communication"]
+service-http = ["service-communication", "axvora-communication/http", "axvora-host/service-http"]
+flags = ["dep:axvora-flags"]
+resilience = ["dep:axvora-resilience"]
+observability = ["dep:axvora-observability"]
+observability-otlp = ["observability", "axvora-observability/otlp-http"]
+observability-logging = ["observability", "axvora-observability/logging"]
+i18n = ["dep:axvora-i18n"]
+crypto = ["dep:axvora-crypto", "axvora-host/crypto"]
+crypto-rustls-aws-lc = ["crypto", "axvora-crypto/rustls-aws-lc"]
+crypto-openbao-transit = ["crypto", "axvora-crypto/openbao-transit"]
+crypto-envelope-age = ["crypto", "axvora-crypto/envelope-age"]
+crypto-ml-dsa = ["crypto", "axvora-crypto/ml-dsa"]
+crypto-key-reference-sqlite = ["crypto", "axvora-crypto/key-reference-sqlite"]
+crypto-key-reference-postgres = ["crypto", "axvora-crypto/key-reference-postgres"]
+full = [
+  "database",
+  "api",
+  "query",
+  "auth",
+  "authz",
+  "ai",
+  "tenancy",
+  "messaging",
+  "jobs",
+  "storage",
+  "documents",
+  "transfer",
+  "audit",
+  "notifications",
+  "integration",
+  "workflow",
+  "calendar",
+  "service-communication",
+  "service-http",
+  "flags",
+  "resilience",
+  "observability",
+  "i18n",
+  "crypto",
+  "security",
+  "csrf",
+  "session",
+]
+
+[lints]
+workspace = true
