@@ -1,0 +1,33 @@
+use std::process::ExitCode;
+
+use clap::Parser;
+
+mod api;
+mod api_test;
+mod cli;
+mod commands;
+mod config;
+mod database;
+mod dev;
+mod extract;
+mod file_ops;
+mod output;
+mod project;
+mod resource;
+mod service;
+#[cfg(test)]
+mod tests;
+
+use cli::Cli;
+use output::human_error;
+
+#[tokio::main]
+async fn main() -> ExitCode {
+    match commands::execute(Cli::parse()).await {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            human_error(&error);
+            ExitCode::FAILURE
+        }
+    }
+}

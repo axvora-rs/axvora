@@ -1,0 +1,567 @@
+=== axvora  ===
+  AXVORA / SYSTEMS
+  Backend engineering, without the ceremony.
+
+Build, inspect, and manage AXVORA applications
+
+Usage: axvora <COMMAND>
+
+Commands:
+  new       Create a standalone AXVORA application project
+  doctor    Check the current application manifest, configuration, and service graph
+  dev       Run the current application with watched rebuilds, tests, and readiness checks
+  config    Validate the application configuration file
+  ai        Inspect optional AI configuration without activating providers
+  service   Manage project services
+  api       Discover and exercise local development API routes
+  resource  Generate framework-aware application resources
+  db        Inspect and check configured databases
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+No magic. Just engineering.
+
+=== axvora new ===
+Create a standalone AXVORA application project
+
+Usage: axvora new [OPTIONS] <NAME>
+
+Arguments:
+  <NAME>
+
+Options:
+      --directory <DIRECTORY>        [default: .]
+      --sqlite                       Configure a local SQLite database and isolated lifecycle tests
+      --runtime-path <RUNTIME_PATH>  Use a local runtime checkout with development request tracing
+  -h, --help                         Print help
+
+=== axvora doctor ===
+Check the current application manifest, configuration, and service graph
+
+Usage: axvora doctor [OPTIONS]
+
+Options:
+      --file <FILE>  [default: axvora.toml]
+      --json         Print a machine-readable JSON report
+  -h, --help         Print help
+
+=== axvora dev ===
+Run the current application with watched rebuilds, tests, and readiness checks
+
+Usage: axvora dev [OPTIONS]
+
+Options:
+      --interval-ms <INTERVAL_MS>  Filesystem polling interval in milliseconds [default: 400]
+      --debounce-ms <DEBOUNCE_MS>  Quiet period after the last source change before checking tests and rebuilding [default: 250]
+      --ignore <PATH>              Ignore a relative path under the application root; may be supplied more than once
+  -p, --package <PACKAGE>          Select a workspace member by Cargo package name
+      --bin <BIN>                  Select the application binary when the package declares more than one
+  -h, --help                       Print help
+
+=== axvora config ===
+Validate the application configuration file
+
+Usage: axvora config <COMMAND>
+
+Commands:
+  check  Parse axvora.toml and validate its settings and environment references
+  help   Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+=== axvora config check ===
+Parse axvora.toml and validate its settings and environment references
+
+Usage: axvora config check [OPTIONS]
+
+Options:
+      --file <FILE>        [default: axvora.toml]
+      --profile <PROFILE>
+  -h, --help               Print help
+
+=== axvora ai ===
+Inspect optional AI configuration without activating providers
+
+Usage: axvora ai <COMMAND>
+
+Commands:
+  status  Report effective AI configuration and diagnostics as JSON or text
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+=== axvora ai status ===
+Report effective AI configuration and diagnostics as JSON or text
+
+Usage: axvora ai status [OPTIONS]
+
+Options:
+      --file <FILE>        [default: axvora.toml]
+      --profile <PROFILE>
+      --json
+  -h, --help               Print help
+
+=== axvora service ===
+Manage project services
+
+Usage: axvora service <COMMAND>
+
+Commands:
+  scaffold  Create a service crate, manifest, and application registration
+  extract   Preview or extract an independent HTTP service project
+  list      List service manifests under services/
+  compose   Render Docker Compose fragments for local development providers (postgres, mysql, redis, mailpit, rustfs). Prints to stdout unless --output names a new file. Secrets come from the environment
+  graph     Validate dependencies and print a dependency graph
+  inspect   Print one service manifest
+  disable   Disable a service while preserving its files and data
+  enable    Enable a service after validating the active service graph
+  remove    Archive a service without deleting its files or persistent data
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+=== axvora service scaffold ===
+Create a service crate, manifest, and application registration
+
+Usage: axvora service scaffold <NAME>
+
+Arguments:
+  <NAME>
+
+Options:
+  -h, --help  Print help
+
+=== axvora service extract ===
+Preview or extract an independent HTTP service project
+
+Usage: axvora service extract [OPTIONS] --output <OUTPUT> <NAME>
+
+Arguments:
+  <NAME>
+
+Options:
+      --output <OUTPUT>
+      --dry-run
+      --confirm          Create the extracted project after reviewing the printed plan
+  -h, --help             Print help
+
+=== axvora service list ===
+List service manifests under services/
+
+Usage: axvora service list
+
+Options:
+  -h, --help  Print help
+
+=== axvora service compose ===
+Render Docker Compose fragments for local development providers (postgres, mysql, redis, mailpit, rustfs). Prints to stdout unless --output names a new file. Secrets come from the environment
+
+Usage: axvora service compose [OPTIONS] [SERVICES]...
+
+Arguments:
+  [SERVICES]...
+
+Options:
+      --output <OUTPUT>
+  -h, --help             Print help
+
+=== axvora service graph ===
+Validate dependencies and print a dependency graph
+
+Usage: axvora service graph [OPTIONS]
+
+Options:
+      --format <FORMAT>  [default: mermaid] [possible values: mermaid, json]
+  -h, --help             Print help
+
+=== axvora service inspect ===
+Print one service manifest
+
+Usage: axvora service inspect <NAME>
+
+Arguments:
+  <NAME>
+
+Options:
+  -h, --help  Print help
+
+=== axvora service disable ===
+Disable a service while preserving its files and data
+
+Usage: axvora service disable [OPTIONS] <NAME>
+
+Arguments:
+  <NAME>
+
+Options:
+      --file <FILE>  [default: axvora.toml]
+  -h, --help         Print help
+
+=== axvora service enable ===
+Enable a service after validating the active service graph
+
+Usage: axvora service enable [OPTIONS] <NAME>
+
+Arguments:
+  <NAME>
+
+Options:
+      --file <FILE>  [default: axvora.toml]
+  -h, --help         Print help
+
+=== axvora service remove ===
+Archive a service without deleting its files or persistent data
+
+Usage: axvora service remove [OPTIONS] <NAME>
+
+Arguments:
+  <NAME>
+
+Options:
+      --confirm  Execute the reviewed removal plan. Without this flag, print the plan only
+  -h, --help     Print help
+
+=== axvora api ===
+Discover and exercise local development API routes
+
+Usage: axvora api <COMMAND>
+
+Commands:
+  routes      Discover routes declared in service manifests
+  openapi     Export discovered route contracts as an OpenAPI 3.1 document
+  sdk         Write a typed fetch client for declared named-resource-v1 services
+  request     Send a bounded HTTP request to an IPv4 or IPv6 loopback development server
+  history     Show saved request metadata without response bodies or unredacted secrets
+  inspect     Inspect one request without printing saved URLs or bodies
+  test-draft  Generate and compile-verify an in-process test from saved request metadata
+  replay      Replay an explicitly saved raw request, including any saved body
+  curl        Print a shell-quoted cURL command for a saved request
+  help        Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+=== axvora api routes ===
+Discover routes declared in service manifests
+
+Usage: axvora api routes [OPTIONS]
+
+Options:
+      --json
+  -h, --help  Print help
+
+=== axvora api openapi ===
+Export discovered route contracts as an OpenAPI 3.1 document
+
+Usage: axvora api openapi [OPTIONS]
+
+Options:
+      --output <OUTPUT>  Write to a new file; omit to print JSON to stdout
+  -h, --help             Print help
+
+=== axvora api sdk ===
+Write a typed fetch client for declared named-resource-v1 services
+
+Usage: axvora api sdk --output <OUTPUT>
+
+Options:
+      --output <OUTPUT>
+  -h, --help             Print help
+
+=== axvora api request ===
+Send a bounded HTTP request to an IPv4 or IPv6 loopback development server
+
+Usage: axvora api request [OPTIONS] <METHOD> <URL>
+
+Arguments:
+  <METHOD>  [possible values: get, post, put, patch, delete]
+  <URL>
+
+Options:
+      --body-file <BODY_FILE>  Read JSON from a file instead of exposing it in process arguments
+      --save-request           Explicitly save the raw request URL and body in the local private history
+      --debug                  Request bounded development diagnostics from the loopback host
+  -h, --help                   Print help
+
+=== axvora api history ===
+Show saved request metadata without response bodies or unredacted secrets
+
+Usage: axvora api history
+
+Options:
+  -h, --help  Print help
+
+=== axvora api inspect ===
+Inspect one request without printing saved URLs or bodies
+
+Usage: axvora api inspect [OPTIONS] <ID>
+
+Arguments:
+  <ID>
+
+Options:
+      --json
+  -h, --help  Print help
+
+=== axvora api test-draft ===
+Generate and compile-verify an in-process test from saved request metadata
+
+Usage: axvora api test-draft [OPTIONS] --path <PATH> --expect-status <EXPECT_STATUS> <ID>
+
+Arguments:
+  <ID>
+
+Options:
+      --path <PATH>
+          Explicit route path copied into test source; omit credentials and sensitive values
+      --expect-status <EXPECT_STATUS>
+          Expected HTTP status; required so generated tests assert an explicit outcome
+      --fixture-file <FIXTURE_FILE>
+          Reviewed, sanitized JSON request fixture copied into test source
+      --expect-json-file <EXPECT_JSON_FILE>
+          Optional reviewed JSON response fixture copied into test source and asserted
+      --sqlite
+          Start services with an isolated, migrated SQLite test database
+      --compile-only
+          Keep a compiled regression draft without requiring the assertion to pass yet
+      --dry-run
+          Preview generated Rust without writing or executing the test
+      --name <NAME>
+          File suffix for tests/api_request_NAME.rs (ASCII letters, digits and underscores)
+      --confirm
+          Confirm writing and verifying the generated project test
+  -h, --help
+          Print help
+
+=== axvora api replay ===
+Replay an explicitly saved raw request, including any saved body
+
+Usage: axvora api replay [OPTIONS] --confirm <ID>
+
+Arguments:
+  <ID>
+
+Options:
+      --confirm
+      --url <URL>              Supply the target again when the original request was not explicitly saved
+      --body-file <BODY_FILE>
+  -h, --help                   Print help
+
+=== axvora api curl ===
+Print a shell-quoted cURL command for a saved request
+
+Usage: axvora api curl [OPTIONS] <ID>
+
+Arguments:
+  <ID>
+
+Options:
+      --url <URL>
+      --body-file <BODY_FILE>
+  -h, --help                   Print help
+
+=== axvora resource ===
+Generate framework-aware application resources
+
+Usage: axvora resource <COMMAND>
+
+Commands:
+  scaffold  Generate a CRUD resource and run project tests
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+=== axvora resource scaffold ===
+Generate a CRUD resource and run project tests
+
+Usage: axvora resource scaffold [OPTIONS] <NAME>
+
+Arguments:
+  <NAME>
+
+Options:
+      --database <DATABASE>  Persist through the selected configured SQLite database
+      --dry-run              Preview generated paths without writing files or invoking Cargo
+  -h, --help                 Print help
+
+=== axvora db ===
+Inspect and check configured databases
+
+Usage: axvora db <COMMAND>
+
+Commands:
+  list       List configured database names and providers
+  inspect    Show non-secret settings for one configured database
+  schema     Inspect the schema of a supported configured database without reading table data
+  rows       Read a bounded, read-only page of rows from one configured database table
+  snapshot   Export a private SQLite snapshot into a new directory
+  health     Connect to configured database(s) and run a health check
+  migrate    Apply pending migrations owned by one configured service
+  migration  Create service-owned reversible SQL migration files
+  help       Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+=== axvora db list ===
+List configured database names and providers
+
+Usage: axvora db list [OPTIONS]
+
+Options:
+      --file <FILE>  [default: axvora.toml]
+  -h, --help         Print help
+
+=== axvora db inspect ===
+Show non-secret settings for one configured database
+
+Usage: axvora db inspect [OPTIONS] <NAME>
+
+Arguments:
+  <NAME>
+
+Options:
+      --file <FILE>  [default: axvora.toml]
+  -h, --help         Print help
+
+=== axvora db schema ===
+Inspect the schema of a supported configured database without reading table data
+
+Usage: axvora db schema [OPTIONS] <NAME>
+
+Arguments:
+  <NAME>
+
+Options:
+      --file <FILE>  [default: axvora.toml]
+      --json         Print a machine-readable JSON schema report
+  -h, --help         Print help
+
+=== axvora db rows ===
+Read a bounded, read-only page of rows from one configured database table
+
+Usage: axvora db rows [OPTIONS] --table <TABLE> <NAME>
+
+Arguments:
+  <NAME>
+
+Options:
+      --table <TABLE>    Table name exactly as reported by `axvora db schema`
+      --filter <FILTER>  Filter before pagination by column=value. Avoid secrets in shell arguments
+      --limit <LIMIT>    Maximum number of rows to read (1-500) [default: 50]
+      --offset <OFFSET>  Number of rows to skip before reading (0-1000000) [default: 0]
+      --file <FILE>      [default: axvora.toml]
+      --json             Print the page as a machine-readable JSON report
+  -h, --help             Print help
+
+=== axvora db snapshot ===
+Export a private SQLite snapshot into a new directory
+
+Usage: axvora db snapshot [OPTIONS] --directory <DIRECTORY> --confirm <NAME>
+
+Arguments:
+  <NAME>
+
+Options:
+      --directory <DIRECTORY>
+      --file <FILE>            [default: axvora.toml]
+      --confirm
+  -h, --help                   Print help
+
+=== axvora db health ===
+Connect to configured database(s) and run a health check
+
+Usage: axvora db health [OPTIONS] [NAME]
+
+Arguments:
+  [NAME]
+
+Options:
+      --file <FILE>  [default: axvora.toml]
+  -h, --help         Print help
+
+=== axvora db migrate ===
+Apply pending migrations owned by one configured service
+
+Usage: axvora db migrate [OPTIONS] --service <SERVICE>
+
+Options:
+      --service <SERVICE>
+      --database <DATABASE>
+      --file <FILE>            [default: axvora.toml]
+      --directory <DIRECTORY>
+  -h, --help                   Print help
+
+=== axvora db migration ===
+Create service-owned reversible SQL migration files
+
+Usage: axvora db migration <COMMAND>
+
+Commands:
+  create    Create a new migration file without applying it
+  status    Show applied, pending, drifted, and missing migration files
+  plan      Preview migrations that would be applied; does not change the database
+  rollback  Preview a rollback by default; execute down migrations only with `--confirm`
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+=== axvora db migration create ===
+Create a new migration file without applying it
+
+Usage: axvora db migration create [OPTIONS] --service <SERVICE> <NAME>
+
+Arguments:
+  <NAME>
+
+Options:
+      --simple                 Create a forward-only migration instead of an up/down pair
+      --service <SERVICE>
+      --file <FILE>            [default: axvora.toml]
+      --directory <DIRECTORY>
+  -h, --help                   Print help
+
+=== axvora db migration status ===
+Show applied, pending, drifted, and missing migration files
+
+Usage: axvora db migration status [OPTIONS] --service <SERVICE>
+
+Options:
+      --service <SERVICE>
+      --database <DATABASE>
+      --file <FILE>            [default: axvora.toml]
+      --directory <DIRECTORY>
+  -h, --help                   Print help
+
+=== axvora db migration plan ===
+Preview migrations that would be applied; does not change the database
+
+Usage: axvora db migration plan [OPTIONS] --service <SERVICE>
+
+Options:
+      --service <SERVICE>
+      --database <DATABASE>
+      --file <FILE>            [default: axvora.toml]
+      --directory <DIRECTORY>
+  -h, --help                   Print help
+
+=== axvora db migration rollback ===
+Preview a rollback by default; execute down migrations only with `--confirm`
+
+Usage: axvora db migration rollback [OPTIONS] --service <SERVICE> --to <TO>
+
+Options:
+      --service <SERVICE>
+      --to <TO>                Keep this applied version and revert newer migrations; use 0 to revert all
+      --database <DATABASE>
+      --confirm                Execute the displayed rollback plan
+      --file <FILE>            [default: axvora.toml]
+      --directory <DIRECTORY>
+  -h, --help                   Print help

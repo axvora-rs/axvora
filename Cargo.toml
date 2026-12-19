@@ -1,0 +1,64 @@
+[workspace]
+resolver = "2"
+members = ["crates/axvora", "apps/cli"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+license = "Apache-2.0"
+readme = "README.md"
+rust-version = "1.94"
+
+[workspace.dependencies]
+bytes = "1"
+axum = "0.8"
+clap = { version = "4", features = ["derive"] }
+http-body-util = "0.1"
+hyper = { version = "1", features = ["client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.9.1", default-features = false }
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "signal", "sync", "time"] }
+toml = "0.8"
+toml_edit = "0.22"
+tempfile = "3"
+axvora-api = { version = "0.0.1", git = "https://github.com/axvora-rs/runtime", rev = "a66e49cd12714cf98c888ac0e0ab0e3d99ba27a7", default-features = false }
+axvora-ai = { version = "0.0.1", git = "https://github.com/axvora-rs/ai", rev = "73132fe1c9e9c8ff4180a09dcd6449a3fb4dead0", default-features = false }
+axvora-audit = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "c69f3a0c0503de50603925b70f8b0beeae809fbd", default-features = false }
+axvora-auth = { version = "0.0.1", git = "https://github.com/axvora-rs/identity", rev = "7e285f217e488218657a03d194be99c5ed6b309e", default-features = false }
+axvora-authz = { version = "0.0.1", git = "https://github.com/axvora-rs/identity", rev = "7e285f217e488218657a03d194be99c5ed6b309e", default-features = false }
+axvora-calendar = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "c69f3a0c0503de50603925b70f8b0beeae809fbd", default-features = false }
+axvora-communication = { version = "0.0.1", git = "https://github.com/axvora-rs/runtime", rev = "a66e49cd12714cf98c888ac0e0ab0e3d99ba27a7", default-features = false }
+# Keep direct dependencies aligned with the revisions used by axvora-host.
+axvora-core = { version = "0.0.1", git = "https://github.com/axvora-rs/foundation", rev = "8ef08d4b194834a89f6e6a725cdf754382912812" }
+axvora-crypto = { version = "0.0.1", git = "https://github.com/axvora-rs/crypto", rev = "465f1bdf7c5d6720095039e0b72a95beae323ad4", default-features = false }
+axvora-db = { version = "0.0.1", git = "https://github.com/axvora-rs/data", rev = "4580293e2477a9bc33dab439c943fdd191541eb7", default-features = false }
+axvora-documents = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "c69f3a0c0503de50603925b70f8b0beeae809fbd", default-features = false }
+axvora-flags = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "c69f3a0c0503de50603925b70f8b0beeae809fbd", default-features = false }
+axvora-host = { version = "0.0.1", git = "https://github.com/axvora-rs/runtime", rev = "a66e49cd12714cf98c888ac0e0ab0e3d99ba27a7" }
+axvora-i18n = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "c69f3a0c0503de50603925b70f8b0beeae809fbd", default-features = false }
+axvora-integration = { version = "0.0.1", git = "https://github.com/axvora-rs/storage", rev = "d845c5b2b89d4e2e0d72182ad0f91cb738f2321a", default-features = false }
+axvora-jobs = { version = "0.0.1", git = "https://github.com/axvora-rs/messaging", rev = "ead9213be026bfebef0493996660266ba2dc7f15", default-features = false }
+axvora-messaging = { version = "0.0.1", git = "https://github.com/axvora-rs/messaging", rev = "ead9213be026bfebef0493996660266ba2dc7f15", default-features = false }
+axvora-notifications = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "c69f3a0c0503de50603925b70f8b0beeae809fbd", default-features = false }
+axvora-query = { version = "0.0.1", git = "https://github.com/axvora-rs/data", rev = "4580293e2477a9bc33dab439c943fdd191541eb7", default-features = false }
+axvora-resilience = { version = "0.0.1", git = "https://github.com/axvora-rs/runtime", rev = "a66e49cd12714cf98c888ac0e0ab0e3d99ba27a7", default-features = false }
+axvora-observability = { version = "0.0.1", git = "https://github.com/axvora-rs/runtime", rev = "a66e49cd12714cf98c888ac0e0ab0e3d99ba27a7", default-features = false }
+axvora-storage = { version = "0.0.1", git = "https://github.com/axvora-rs/storage", rev = "d845c5b2b89d4e2e0d72182ad0f91cb738f2321a", default-features = false }
+axvora-tenancy = { version = "0.0.1", git = "https://github.com/axvora-rs/identity", rev = "7e285f217e488218657a03d194be99c5ed6b309e", default-features = false }
+axvora-transfer = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "c69f3a0c0503de50603925b70f8b0beeae809fbd", default-features = false }
+axvora-workflow = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "c69f3a0c0503de50603925b70f8b0beeae809fbd", default-features = false }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+dbg_macro = "warn"
+
+[patch.crates-io]
+# Keep the pinned data revision on the same tenancy source as the facade.
+axvora-tenancy = { git = "https://github.com/axvora-rs/identity", rev = "7e285f217e488218657a03d194be99c5ed6b309e" }
