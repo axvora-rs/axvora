@@ -1,0 +1,60 @@
+[package]
+name = "axvora-cli"
+version.workspace = true
+repository = "https://github.com/axvora-rs/axvora"
+documentation = "https://docs.rs/axvora-cli"
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+rust-version.workspace = true
+description = "Command-line developer tools for AXVORA."
+
+[[bin]]
+name = "axvora"
+path = "src/main.rs"
+doc = false
+
+[dependencies]
+bytes.workspace = true
+clap.workspace = true
+axvora-core.workspace = true
+axvora-host.workspace = true
+axvora-db.workspace = true
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx = { workspace = true, optional = true }
+tokio.workspace = true
+toml.workspace = true
+toml_edit.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+nix = { version = "0.32.0", features = ["fs", "signal", "user"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[[test]]
+name = "ai_status"
+path = "tests/ai_status.rs"
+required-features = ["ai-config"]
+
+[[test]]
+name = "service_extraction"
+path = "tests/service_extraction.rs"
+
+[features]
+default = []
+ai-config = ["axvora-host/ai-config"]
+sqlite = ["axvora-db/sqlite", "sqlx/sqlite"]
+postgres = ["axvora-db/postgres", "sqlx/postgres"]
+mysql = ["axvora-db/mysql", "sqlx/mysql", "sqlx/mysql-rsa"]
+migrations = ["axvora-db/migrations"]
+sqlite-migrations = ["sqlite", "migrations"]
+postgres-migrations = ["postgres", "migrations"]
+mysql-migrations = ["mysql", "migrations"]
+
+[lints]
+workspace = true
