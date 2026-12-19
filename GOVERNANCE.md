@@ -33,7 +33,7 @@ There is no CLA. Contributions are accepted under Apache-2.0.
 
 ## Releases
 
-The maintainer cuts releases from `main` after `just quality` passes, updates
+The maintainer cuts releases from `master` after `just quality` passes, updates
 [`CHANGELOG.md`](CHANGELOG.md), and tags with semantic versioning. Pre-1.0,
 minor versions may contain breaking changes; they are called out in the
 changelog.

@@ -15,11 +15,11 @@
 
 ## Capability repositories
 
-- [Database architecture and providers](https://github.com/axvora-rs/data/tree/main/docs/database)
-- [AI architecture and provider guides](https://github.com/axvora-rs/ai/tree/main/docs/ai)
-- [Cryptographic architecture and security guides](https://github.com/axvora-rs/crypto/tree/main/docs/security)
-- [Agentic engineering harness](https://github.com/axvora-rs/harness/tree/main/docs)
-- [Cross-repository examples and integration verification](https://github.com/axvora-rs/integration/tree/main)
+- [Database architecture and providers](https://github.com/axvora-rs/data/tree/master/docs/database)
+- [AI architecture and provider guides](https://github.com/axvora-rs/ai/tree/master/docs/ai)
+- [Cryptographic architecture and security guides](https://github.com/axvora-rs/crypto/tree/master/docs/security)
+- [Agentic engineering harness](https://github.com/axvora-rs/harness/tree/master/docs)
+- [Cross-repository examples and integration verification](https://github.com/axvora-rs/integration/tree/master)
 
 These capability repositories are public, and their crates are published
 on crates.io as `0.0.1` (2026-12-06). No GitHub releases/tags exist yet;
