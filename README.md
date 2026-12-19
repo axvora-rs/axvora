@@ -88,7 +88,7 @@ curl http://localhost:3000/hello
 curl http://localhost:3000/health/live
 ```
 
-The minimal example demonstrates HTTP routing and service lifecycle without a database or message broker. Its source lives in the [integration repository](https://github.com/axvora-rs/integration/tree/main/examples/minimal).
+The minimal example demonstrates HTTP routing and service lifecycle without a database or message broker. Its source lives in the [integration repository](https://github.com/axvora-rs/integration/tree/master/examples/minimal).
 
 ### Explore the modular application and CLI
 
@@ -102,7 +102,7 @@ cargo run -p example-modular-monolith
 cargo run -p axvora-cli -- --help
 ```
 
-The [modular monolith example](https://github.com/axvora-rs/integration/tree/main/examples/modular-monolith) demonstrates composing services with declared dependencies. The CLI exposes the commands available in your checkout; consult its help before using optional or newly introduced commands.
+The [modular monolith example](https://github.com/axvora-rs/integration/tree/master/examples/modular-monolith) demonstrates composing services with declared dependencies. The CLI exposes the commands available in your checkout; consult its help before using optional or newly introduced commands.
 
 Check an application before running it:
 
@@ -266,10 +266,10 @@ Follow [implementation-status.md](docs/implementation-status.md) for the actual 
 
 | Resource | Purpose |
 | :--- | :--- |
-| [Examples](https://github.com/axvora-rs/integration/tree/main/examples) | Minimal and modular application examples |
+| [Examples](https://github.com/axvora-rs/integration/tree/master/examples) | Minimal and modular application examples |
 | [Architecture](docs/architecture/) | Design decisions, contracts and boundaries |
 | [ADRs](docs/adr/) | Architectural decisions and trade-offs |
-| [Database documentation](https://github.com/axvora-rs/data/tree/main/docs/database) | Provider capabilities, transactions and migrations |
+| [Database documentation](https://github.com/axvora-rs/data/tree/master/docs/database) | Provider capabilities, transactions and migrations |
 | [Engineering standards](docs/engineering/) | Quality requirements and development practices |
 | [Implementation status](docs/implementation-status.md) | Verified behavior, unfinished work and limitations |
 | [Agent instructions](AGENTS.md) | Repository conventions for coding agents and contributors |
