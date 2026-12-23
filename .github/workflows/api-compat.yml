@@ -1,0 +1,45 @@
+name: API compatibility
+
+# Rustdoc JSON is only available on nightly, while rust-toolchain.toml pins
+# stable. This job keeps the normal build on stable and installs one pinned
+# nightly *only* for rustdoc JSON generation.
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: api-compat-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  api-compat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install stable toolchain
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1 (stable)
+        with:
+          toolchain: stable
+      - name: Install pinned nightly for rustdoc JSON
+        shell: bash
+        run: rustup toolchain install nightly-2026-12-15 --profile minimal
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/master' }}
+      - name: Self-test the API checker
+        run: python3 tools/api-compat/api_compat.py check --self-test
+      - name: Check the public API against the baseline
+        # Fails on any removed or changed public item whose exact identifier is
+        # not recorded in api-baseline/MIGRATION_NOTES.md.
+        run: python3 tools/api-compat/api_compat.py check
