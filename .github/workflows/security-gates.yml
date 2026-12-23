@@ -4,11 +4,10 @@ name: Security gates
 # ci/security-gates.json and evaluated by tools/ecosystem-cli (security-gates).
 # The policy lives at the AXVORA ecosystem root, so this workflow activates
 # when it runs in a checkout that contains that tree (coordinator CI or the
-# reusable call below). In a single product repository it reports a notice and
-# skips instead of failing, because the policy is not vendored there.
+# reusable call below). It does not run on pull requests in this product repo:
+# without the coordinator tree the job would only checkout and skip.
 
 on:
-  pull_request:
   push:
     tags: ['v*']
   workflow_dispatch:
