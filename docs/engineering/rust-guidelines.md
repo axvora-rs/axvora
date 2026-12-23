@@ -34,6 +34,6 @@ Use the workspace toolchain in `rust-toolchain.toml` and the declared MSRV in `C
 - [The Rust Reference](https://doc.rust-lang.org/reference/)
 - [The Rustonomicon](https://doc.rust-lang.org/nomicon/)
 - [Cargo Book](https://doc.rust-lang.org/cargo/)
-- [Clippy lint list](https://doc.rust-lang.org/clippy/lint-list.html)
+- [Clippy lint list](https://rust-lang.github.io/rust-clippy/master/index.html)
 - [Microsoft Pragmatic Rust Guidelines](https://microsoft.github.io/rust-guidelines/)
 - [Tokio](https://docs.rs/tokio/latest/tokio/), [Tower](https://docs.rs/tower/latest/tower/), and [Axum](https://docs.rs/axum/latest/axum/)
