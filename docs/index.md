@@ -7,7 +7,7 @@ Documentation for the `axvora` framework repository.
 | Layer | Framework (see the ecosystem documentation standard) |
 | Profile | Advanced - framework facade, CLI, public contracts, compatibility guarantees |
 | Authority | Framework architecture and contracts. Capability implementation details are owned by the capability repositories. |
-| Status | Prose and contracts describe `master`. Version sources disagree: workspace `0.2.1`, crates.io max `0.2.0`, git tags `v0.0.1`, release-policy line `0.0.2`. See the coordinator's version policy; treat unreleased links as unreleased. |
+| Status | Prose and contracts describe `master`. Version sources disagree: workspace `0.2.1`, crates.io max `0.2.0`, git tags `v0.0.1`, release-policy line `0.2.1`. See the coordinator's version policy; treat unreleased links as unreleased. |
 
 ## Start here
 
@@ -63,4 +63,7 @@ behavior, state which source you mean (tag, registry version, or commit).
 
 ## Release
 
-- [Version policy](version-policy.md) - declared release line and pinning guidance; ecosystem version sources are under reconciliation.
+- [Version policy](version-policy.md) - authoritative release line (`0.2.1`,
+  maintainer decision 2026-12-23) and pinning guidance; the generated
+  `ecosystem.json` was regenerated from its source manifest on 2026-12-23
+  (33 packages at `0.2.1`) and matches this line.
