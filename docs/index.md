@@ -2,8 +2,10 @@
 
 ## Framework and architecture
 
+- [Learning path](learning-path.md)
 - [Implementation status](implementation-status.md)
 - [Application configuration](configuration.md)
+- [Native binary deployment](native-deployment.md)
 - [Capability catalog](architecture/capabilities.md)
 - [Typed service communication](architecture/service-communication.md)
 - [Architecture rules](engineering/architecture-rules.md)

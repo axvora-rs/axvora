@@ -17,6 +17,29 @@ Dependencies must point toward stable contracts. Avoid cycles, hidden cross-crat
 - [ADR 0003](../adr/0003-application-configuration.md) records application configuration ownership.
 - Concrete code: `crates/axvora-core/src/`, `crates/axvora-host/src/`, `crates/axvora/src/`, `crates/axvora-db/src/`, and `apps/cli/src/main.rs`.
 
+## Modularity evidence
+
+`tools/modularity/modularity.py` records V-EVID-01 for the facade and CLI. From
+this repository:
+
+```sh
+just architecture   # self-test + feature graph and facade composition (no builds)
+just features       # isolated build of every capability feature + combined builds + per-package tests
+just modularity     # both, refreshing docs/engineering/modularity-evidence.json
+```
+
+The check proves three things. Feature builds are minimal: every capability
+feature compiles on its own (`cargo check -p <pkg> --no-default-features
+--features <feature>`) and its direct dependencies are exactly the
+capabilities its feature closure declares. The dependency graph is checked:
+default enables no optional capability, each capability has one owning feature,
+and `full` reaches all of them. The facade only composes: `crates/axvora/src`
+contains only `lib.rs`, with re-exports and no structs, `impl` blocks or
+duplicate aliases. The latest recorded result is
+[modularity-evidence.json](modularity-evidence.json). Cross-repository proof
+(boundary tests in `foundation`, anti-goal checks, ecosystem packaging) lives in
+the owning repositories.
+
 ## Change rule
 
 Before adding a crate or abstraction, identify the caller, invariant, dependency direction, and test seam it improves. Record significant boundary changes in `docs/adr/`. Run `just architecture` after changing workspace dependencies.

@@ -1,0 +1,844 @@
+{
+  "schema": 1,
+  "requirement": "V-EVID-01",
+  "title": "Modularity evidence",
+  "repo": "axvora",
+  "generated_at": "2026-12-23T00:00:34Z",
+  "revision": {
+    "commit": "82775849383f1adf7566e3bb0957bb2aeba3a918",
+    "dirty": true
+  },
+  "toolchain": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "feature_graph": {
+    "axvora": {
+      "features": 85,
+      "optional_capabilities": [
+        "axvora-ai",
+        "axvora-api",
+        "axvora-audit",
+        "axvora-auth",
+        "axvora-authz",
+        "axvora-calendar",
+        "axvora-communication",
+        "axvora-crypto",
+        "axvora-documents",
+        "axvora-flags",
+        "axvora-i18n",
+        "axvora-integration",
+        "axvora-jobs",
+        "axvora-messaging",
+        "axvora-notifications",
+        "axvora-observability",
+        "axvora-query",
+        "axvora-resilience",
+        "axvora-storage",
+        "axvora-tenancy",
+        "axvora-transfer",
+        "axvora-workflow"
+      ],
+      "capability_features": [
+        "ai",
+        "ai-a2a",
+        "ai-a2a-client",
+        "ai-a2a-server",
+        "ai-agents",
+        "ai-embeddings",
+        "ai-evaluation",
+        "ai-mcp",
+        "ai-mcp-stdio",
+        "ai-mcp-streamable-http",
+        "ai-memory",
+        "ai-memory-postgres",
+        "ai-memory-privacy",
+        "ai-memory-sqlite",
+        "ai-multi-agent",
+        "ai-prompts",
+        "ai-provider-ollama",
+        "ai-provider-openai",
+        "ai-provider-unsloth",
+        "ai-retrieval",
+        "ai-structured-output",
+        "ai-telemetry",
+        "ai-tools",
+        "ai-tools-mcp",
+        "ai-vector",
+        "ai-workflows",
+        "api",
+        "audit",
+        "audit-mysql",
+        "audit-postgres",
+        "audit-sqlite",
+        "auth",
+        "auth-jwt",
+        "auth-ldap",
+        "auth-oidc-http",
+        "authz",
+        "calendar",
+        "crypto",
+        "crypto-envelope-age",
+        "crypto-key-reference-postgres",
+        "crypto-key-reference-sqlite",
+        "crypto-ml-dsa",
+        "crypto-openbao-transit",
+        "crypto-rustls-aws-lc",
+        "csrf",
+        "documents",
+        "flags",
+        "i18n",
+        "integration",
+        "jobs",
+        "jobs-mysql",
+        "jobs-postgres",
+        "jobs-sqlite",
+        "messaging",
+        "messaging-mysql",
+        "messaging-postgres",
+        "messaging-redis",
+        "messaging-sqlite",
+        "mysql",
+        "mysql-migrations",
+        "notifications",
+        "notifications-smtp",
+        "observability",
+        "observability-logging",
+        "observability-otlp",
+        "postgres",
+        "postgres-migrations",
+        "query",
+        "resilience",
+        "security",
+        "service-communication",
+        "service-http",
+        "session",
+        "sqlite",
+        "sqlite-migrations",
+        "storage",
+        "storage-azure",
+        "storage-s3",
+        "tenancy",
+        "transfer",
+        "transfer-xlsx",
+        "workflow"
+      ],
+      "violations": []
+    },
+    "axvora-cli": {
+      "features": 11,
+      "optional_capabilities": [
+        "axvora-crypto",
+        "sqlx"
+      ],
+      "capability_features": [
+        "ai-config",
+        "crypto-config",
+        "migrations",
+        "mysql",
+        "postgres",
+        "sqlite",
+        "sqlx"
+      ],
+      "violations": []
+    }
+  },
+  "facade_composition": {
+    "source_files": [
+      "crates/axvora/src/lib.rs"
+    ],
+    "capability_re_exports": 22,
+    "implemented_items": 0,
+    "violations": []
+  },
+  "isolated_builds": {
+    "axvora": {
+      "command": "cargo check -p axvora --no-default-features --features <feature>",
+      "results": [
+        {
+          "feature": "ai",
+          "exit": 0,
+          "seconds": 1.94,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-a2a",
+          "exit": 0,
+          "seconds": 1.5,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-a2a-client",
+          "exit": 0,
+          "seconds": 6.18,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-a2a-server",
+          "exit": 0,
+          "seconds": 3.26,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-agents",
+          "exit": 0,
+          "seconds": 3.06,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-embeddings",
+          "exit": 0,
+          "seconds": 0.36,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-evaluation",
+          "exit": 0,
+          "seconds": 0.41,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-mcp",
+          "exit": 0,
+          "seconds": 4.27,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-mcp-stdio",
+          "exit": 0,
+          "seconds": 4.18,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-mcp-streamable-http",
+          "exit": 0,
+          "seconds": 4.93,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-memory",
+          "exit": 0,
+          "seconds": 0.41,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-memory-postgres",
+          "exit": 0,
+          "seconds": 2.69,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-memory-privacy",
+          "exit": 0,
+          "seconds": 0.57,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-memory-sqlite",
+          "exit": 0,
+          "seconds": 1.72,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-multi-agent",
+          "exit": 0,
+          "seconds": 0.72,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-prompts",
+          "exit": 0,
+          "seconds": 0.53,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-provider-ollama",
+          "exit": 0,
+          "seconds": 0.88,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-provider-openai",
+          "exit": 0,
+          "seconds": 0.13,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-provider-unsloth",
+          "exit": 0,
+          "seconds": 0.77,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-retrieval",
+          "exit": 0,
+          "seconds": 0.59,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-structured-output",
+          "exit": 0,
+          "seconds": 0.55,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-telemetry",
+          "exit": 0,
+          "seconds": 0.53,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-tools",
+          "exit": 0,
+          "seconds": 0.62,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-tools-mcp",
+          "exit": 0,
+          "seconds": 4.04,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-vector",
+          "exit": 0,
+          "seconds": 0.4,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "ai-workflows",
+          "exit": 0,
+          "seconds": 2.12,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "api",
+          "exit": 0,
+          "seconds": 0.39,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "audit",
+          "exit": 0,
+          "seconds": 0.27,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "audit-mysql",
+          "exit": 0,
+          "seconds": 2.4,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "audit-postgres",
+          "exit": 0,
+          "seconds": 1.98,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "audit-sqlite",
+          "exit": 0,
+          "seconds": 1.62,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "auth",
+          "exit": 0,
+          "seconds": 0.39,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "auth-jwt",
+          "exit": 0,
+          "seconds": 5.14,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "auth-ldap",
+          "exit": 0,
+          "seconds": 0.87,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "auth-oidc-http",
+          "exit": 0,
+          "seconds": 2.74,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "authz",
+          "exit": 0,
+          "seconds": 0.3,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "calendar",
+          "exit": 0,
+          "seconds": 0.24,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "crypto",
+          "exit": 0,
+          "seconds": 0.66,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "crypto-envelope-age",
+          "exit": 0,
+          "seconds": 6.04,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "crypto-key-reference-postgres",
+          "exit": 0,
+          "seconds": 1.01,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "crypto-key-reference-sqlite",
+          "exit": 0,
+          "seconds": 2.14,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "crypto-ml-dsa",
+          "exit": 0,
+          "seconds": 1.78,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "crypto-openbao-transit",
+          "exit": 0,
+          "seconds": 2.89,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "crypto-rustls-aws-lc",
+          "exit": 0,
+          "seconds": 1.78,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "csrf",
+          "exit": 0,
+          "seconds": 0.52,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "database",
+          "exit": 0,
+          "seconds": 0.17,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "documents",
+          "exit": 0,
+          "seconds": 0.27,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "flags",
+          "exit": 0,
+          "seconds": 0.28,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "full",
+          "exit": 0,
+          "seconds": 0.16,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "i18n",
+          "exit": 0,
+          "seconds": 0.28,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "integration",
+          "exit": 0,
+          "seconds": 0.5,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "jobs",
+          "exit": 0,
+          "seconds": 1.95,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "jobs-mysql",
+          "exit": 0,
+          "seconds": 2.09,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "jobs-postgres",
+          "exit": 0,
+          "seconds": 2.32,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "jobs-sqlite",
+          "exit": 0,
+          "seconds": 2.03,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "messaging",
+          "exit": 0,
+          "seconds": 1.62,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "messaging-mysql",
+          "exit": 0,
+          "seconds": 0.7,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "messaging-postgres",
+          "exit": 0,
+          "seconds": 0.74,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "messaging-redis",
+          "exit": 0,
+          "seconds": 3.07,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "messaging-sqlite",
+          "exit": 0,
+          "seconds": 0.75,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "mysql",
+          "exit": 0,
+          "seconds": 2.23,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "mysql-migrations",
+          "exit": 0,
+          "seconds": 1.46,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "notifications",
+          "exit": 0,
+          "seconds": 0.97,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "notifications-smtp",
+          "exit": 0,
+          "seconds": 0.33,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "observability",
+          "exit": 0,
+          "seconds": 0.16,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "observability-logging",
+          "exit": 0,
+          "seconds": 2.38,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "observability-otlp",
+          "exit": 0,
+          "seconds": 1.29,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "postgres",
+          "exit": 0,
+          "seconds": 0.13,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "postgres-migrations",
+          "exit": 0,
+          "seconds": 2.09,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "query",
+          "exit": 0,
+          "seconds": 0.34,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "resilience",
+          "exit": 0,
+          "seconds": 0.23,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "security",
+          "exit": 0,
+          "seconds": 0.41,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "service-communication",
+          "exit": 0,
+          "seconds": 0.5,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "service-http",
+          "exit": 0,
+          "seconds": 0.71,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "session",
+          "exit": 0,
+          "seconds": 0.4,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "sqlite",
+          "exit": 0,
+          "seconds": 0.45,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "sqlite-migrations",
+          "exit": 0,
+          "seconds": 1.24,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "storage",
+          "exit": 0,
+          "seconds": 1.52,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "storage-azure",
+          "exit": 0,
+          "seconds": 1.8,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "storage-s3",
+          "exit": 0,
+          "seconds": 0.55,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "tenancy",
+          "exit": 0,
+          "seconds": 0.15,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "transfer",
+          "exit": 0,
+          "seconds": 0.24,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "transfer-xlsx",
+          "exit": 0,
+          "seconds": 3.24,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "workflow",
+          "exit": 0,
+          "seconds": 0.24,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        }
+      ],
+      "total_seconds": 120.51
+    },
+    "axvora-cli": {
+      "command": "cargo check -p axvora-cli --no-default-features --features <feature>",
+      "results": [
+        {
+          "feature": "ai-config",
+          "exit": 0,
+          "seconds": 2.61,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "crypto-config",
+          "exit": 0,
+          "seconds": 1.5,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "migrations",
+          "exit": 0,
+          "seconds": 2.03,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "mysql",
+          "exit": 0,
+          "seconds": 3.79,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "postgres",
+          "exit": 0,
+          "seconds": 3.27,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "sqlite",
+          "exit": 0,
+          "seconds": 1.98,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        },
+        {
+          "feature": "sqlx",
+          "exit": 0,
+          "seconds": 1.59,
+          "unexpected_dependencies": [],
+          "stderr_tail": []
+        }
+      ],
+      "total_seconds": 16.77
+    }
+  },
+  "combined_builds": [
+    {
+      "package": "axvora",
+      "command": "cargo check -p axvora --all-features",
+      "exit": 0,
+      "seconds": 4.69,
+      "stderr_tail": []
+    },
+    {
+      "package": "axvora-cli",
+      "command": "cargo check -p axvora-cli --all-features",
+      "exit": 0,
+      "seconds": 0.39,
+      "stderr_tail": []
+    }
+  ],
+  "package_tests": [
+    {
+      "package": "axvora",
+      "command": "cargo test -p axvora --all-features",
+      "exit": 0,
+      "seconds": 19.95,
+      "stderr_tail": []
+    },
+    {
+      "package": "axvora-cli",
+      "command": "cargo test -p axvora-cli --all-features",
+      "exit": 0,
+      "seconds": 11.51,
+      "stderr_tail": []
+    }
+  ],
+  "summary": {
+    "status": "pass",
+    "isolated_features": 91,
+    "combined_builds": 2,
+    "package_tests": 2,
+    "failures": []
+  }
+}
