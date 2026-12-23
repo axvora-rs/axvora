@@ -106,7 +106,8 @@ pub(super) async fn run_tests(root: &Path, package: Option<&str>) -> Result<(), 
     if !root.join("Cargo.toml").is_file() {
         return Err(format!("{} is not a Cargo workspace", root.display()));
     }
-    run_cargo_tests(&root, package).await
+    let config = cargo::project_config(&root);
+    run_cargo_tests(&root, package, config.as_deref()).await
 }
 
 pub(super) async fn build(
@@ -122,7 +123,8 @@ pub(super) async fn build(
         return Err(format!("{} is not a Cargo workspace", root.display()));
     }
     let app = cargo::discover(&root, package, bin).await?;
-    build_application(&root, &app, release).await
+    let config = cargo::project_config(&app.directory);
+    build_application(&root, &app, release, config.as_deref()).await
 }
 
 async fn shutdown_signal() -> Result<(), String> {
@@ -214,12 +216,13 @@ impl Session {
         {
             super::config::load_application_config(&config).map_err(|e| ("Configuration", e))?;
         }
+        let config = cargo::project_config(&self.app.directory);
         if self.tests {
-            run_cargo_tests(&self.root, None)
+            run_cargo_tests(&self.root, None, config.as_deref())
                 .await
                 .map_err(|e| ("Tests", e))?;
         }
-        build_application(&self.root, &self.app, false)
+        build_application(&self.root, &self.app, false, config.as_deref())
             .await
             .map_err(|e| ("Build", e))
     }

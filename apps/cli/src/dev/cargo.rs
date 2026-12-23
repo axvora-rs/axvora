@@ -60,8 +60,22 @@ enum CargoMessageReason {
     Other,
 }
 
-pub(super) async fn run_cargo_tests(root: &Path, package: Option<&str>) -> Result<(), String> {
+/// Local project configuration written by `axvora new` in source-checkout
+/// mode. Passing it to Cargo keeps peer crates resolving from the checkout.
+pub(super) fn project_config(directory: &Path) -> Option<PathBuf> {
+    let config = directory.join(".cargo/config.toml");
+    config.is_file().then_some(config)
+}
+
+pub(super) async fn run_cargo_tests(
+    root: &Path,
+    package: Option<&str>,
+    config: Option<&Path>,
+) -> Result<(), String> {
     let mut command = Command::new("cargo");
+    if let Some(config) = config {
+        command.arg("--config").arg(config);
+    }
     command.args(["test", "--message-format=json"]);
     match package {
         Some(package) => {
@@ -245,11 +259,15 @@ pub(super) async fn build_application(
     root: &Path,
     app: &Application,
     release: bool,
+    config: Option<&Path>,
 ) -> Result<PathBuf, String> {
     let manifest = root.join("Cargo.toml");
     let package_name = app.package.as_str();
     let target_name = app.binary.as_str();
     let mut command = Command::new("cargo");
+    if let Some(config) = config {
+        command.arg("--config").arg(config);
+    }
     command
         .args(["build", "--manifest-path"])
         .arg(&manifest)

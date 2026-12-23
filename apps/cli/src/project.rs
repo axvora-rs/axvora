@@ -83,7 +83,7 @@ pub(super) fn new_project(
                 toml::Value::String(framework_crate.to_string_lossy().into_owned()).to_string();
             let dependencies = profile::dependencies(&axvora_path, runtime, sqlite)?;
             let note = format!(
-                "This project uses a Cargo path dependency on the AXVORA checkout at `{}`. Keep that checkout available while building this generated project. To make it portable, change the dependency to `version = \"{}\"`.",
+                "This project uses a Cargo path dependency on the AXVORA checkout at `{}`. Keep that checkout available while building this generated project. `.cargo/config.toml` patches the AXVORA peers to that checkout so they resolve without published revisions; it is local to this machine. To make the project portable, change the dependency to `version = \"{}\"`.",
                 framework_root.display(),
                 framework_version()
             );
@@ -117,6 +117,7 @@ pub(super) fn new_project(
             (edition, license, rust_version, dependencies, note)
         }
     };
+    let patch_config = framework_root.and_then(local_patch_config);
     let destination = parent.join(name);
     match fs::symlink_metadata(&destination) {
         Ok(_) => {
@@ -179,6 +180,11 @@ pub(super) fn new_project(
             &destination.join(".gitignore"),
             "/target/\n/.axvora/\n/workbench.db*\n",
         )?;
+        if let Some(patch_config) = &patch_config {
+            let cargo_dir = destination.join(".cargo");
+            fs::create_dir(&cargo_dir).map_err(|error| error.to_string())?;
+            super::file_ops::write_new_file(&cargo_dir.join("config.toml"), patch_config)?;
+        }
         if sqlite {
             fs::create_dir(destination.join("migrations")).map_err(|e| e.to_string())?;
         }
@@ -208,6 +214,40 @@ pub(super) fn new_project(
         };
     }
     Ok(destination)
+}
+
+/// Local source patches for a project that path-depends on this checkout.
+///
+/// A path dependency only replaces the facade; its peer crates still declare
+/// git sources pinned to public revisions. Those revisions carry older
+/// manifests, so resolution fails against the current version requirement.
+/// The coordinator checkout already resolves this with a `[patch]` table in
+/// `.cargo/config.toml`; copy it into the generated project with absolute
+/// paths so the project builds outside the coordinator root. Returns `None`
+/// when no coordinator patch table is available (registry-style checkout).
+fn local_patch_config(framework_root: &Path) -> Option<String> {
+    let coordinator = framework_root.parent()?;
+    let source = fs::read_to_string(coordinator.join(".cargo/config.toml")).ok()?;
+    let document: toml::Value = toml::from_str(&source).ok()?;
+    let patch = document.get("patch")?.as_table()?;
+    let mut rendered = String::from(
+        "# Local development only: this project path-depends on an AXVORA\n# checkout, so its peer crates are patched to the local sources instead\n# of public git revisions. Regenerate with `axvora new`.\n",
+    );
+    for (source_url, entries) in patch {
+        let entries = entries.as_table()?;
+        rendered.push_str(&format!("\n[patch.{source_url:?}]\n"));
+        for (name, specification) in entries {
+            let mut specification = specification.clone();
+            let path = specification.get("path")?.as_str()?;
+            let absolute = coordinator.join(path);
+            specification.as_table_mut()?.insert(
+                "path".into(),
+                toml::Value::String(absolute.to_string_lossy().into()),
+            );
+            rendered.push_str(&format!("{name} = {specification}\n"));
+        }
+    }
+    Some(rendered)
 }
 
 fn validate_project_name(name: &str) -> Result<(), String> {
@@ -318,6 +358,34 @@ mod tests {
         assert_eq!(
             fs::read(framework_root().join("Cargo.toml")).unwrap_or_default(),
             workspace_before
+        );
+    }
+
+    #[test]
+    fn path_project_patches_peers_to_the_local_checkout() {
+        let parent = tempfile::tempdir().unwrap_or_else(|error| panic!("{error}"));
+        let project = new_project(
+            parent.path(),
+            Some(framework_root()),
+            "patched-api",
+            false,
+            None,
+        )
+        .unwrap_or_else(|error| panic!("project generation should succeed: {error}"));
+
+        let config = fs::read_to_string(project.join(".cargo/config.toml"))
+            .unwrap_or_else(|error| panic!("generated patch config: {error}"));
+        let coordinator = framework_root()
+            .parent()
+            .unwrap_or_else(|| panic!("checkout must have a coordinator root"));
+        assert!(config.contains("[patch."));
+        assert!(
+            config.contains(&coordinator.display().to_string()),
+            "patch paths are absolute and rooted at the coordinator: {config}"
+        );
+        assert!(
+            !config.contains("path = \"axvora/"),
+            "patch paths must not stay relative: {config}"
         );
     }
 
