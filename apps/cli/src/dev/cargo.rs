@@ -60,10 +60,19 @@ enum CargoMessageReason {
     Other,
 }
 
-pub(super) async fn run_cargo_tests(root: &Path) -> Result<(), String> {
+pub(super) async fn run_cargo_tests(root: &Path, package: Option<&str>) -> Result<(), String> {
+    let mut command = Command::new("cargo");
+    command.args(["test", "--message-format=json"]);
+    match package {
+        Some(package) => {
+            command.args(["--package", package]);
+        }
+        None => {
+            command.arg("--workspace");
+        }
+    }
     let output = super::group::output(
-        Command::new("cargo")
-            .args(["test", "--workspace", "--message-format=json"])
+        command
             .current_dir(root)
             .env("CARGO_TERM_COLOR", "never")
             .stdout(Stdio::piped())
@@ -232,21 +241,25 @@ fn select_binary<'a>(
     Ok(target)
 }
 
-pub(super) async fn build_application(root: &Path, app: &Application) -> Result<PathBuf, String> {
+pub(super) async fn build_application(
+    root: &Path,
+    app: &Application,
+    release: bool,
+) -> Result<PathBuf, String> {
     let manifest = root.join("Cargo.toml");
     let package_name = app.package.as_str();
     let target_name = app.binary.as_str();
+    let mut command = Command::new("cargo");
+    command
+        .args(["build", "--manifest-path"])
+        .arg(&manifest)
+        .args(["--package", package_name, "--bin", target_name])
+        .arg("--message-format=json");
+    if release {
+        command.arg("--release");
+    }
     let output = super::group::output(
-        Command::new("cargo")
-            .args(["build", "--manifest-path"])
-            .arg(&manifest)
-            .args([
-                "--package",
-                package_name,
-                "--bin",
-                target_name,
-                "--message-format=json",
-            ])
+        command
             .current_dir(root)
             .env("CARGO_TERM_COLOR", "never")
             .stderr(Stdio::piped()),

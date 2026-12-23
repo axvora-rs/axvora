@@ -33,6 +33,11 @@ pub(crate) fn doctor_report(root: &Path, file: &Path) -> serde_json::Value {
         "name": "cargo-manifest",
         "status": if manifest_ok { "passed" } else { "failed" },
         "message": if manifest_ok { "Cargo.toml found" } else { "Cargo.toml not found" },
+        "remediation": if manifest_ok {
+            serde_json::Value::Null
+        } else {
+            serde_json::json!("Create a Cargo.toml here or run `axvora new <name>` in the parent directory")
+        },
     }));
 
     let config_file = if file.is_absolute() {
@@ -62,6 +67,10 @@ pub(crate) fn doctor_report(root: &Path, file: &Path) -> serde_json::Value {
                 "message": format!(
                     "Could not load {}; run `axvora config check --file {}` for details",
                     file.display(),
+                    file.display()
+                ),
+                "remediation": format!(
+                    "Run `axvora config check --file {}` and fix the reported setting",
                     file.display()
                 ),
             }));
@@ -95,6 +104,7 @@ pub(crate) fn doctor_report(root: &Path, file: &Path) -> serde_json::Value {
                         "name": "service-graph",
                         "status": "failed",
                         "message": "Service dependencies are invalid; run `axvora service graph` for details",
+                        "remediation": "Run `axvora service graph` and fix the reported dependency or capability",
                     }));
                     (descriptors.len(), Vec::new())
                 }
@@ -105,6 +115,7 @@ pub(crate) fn doctor_report(root: &Path, file: &Path) -> serde_json::Value {
                 "name": "service-graph",
                 "status": "failed",
                 "message": "Could not load service manifests; run `axvora service graph` for details",
+                "remediation": "Check services/*/service.toml with `axvora service list` and `axvora service graph`",
             }));
             (0, Vec::new())
         }

@@ -99,6 +99,32 @@ pub(super) async fn execute(
     result
 }
 
+pub(super) async fn run_tests(root: &Path, package: Option<&str>) -> Result<(), String> {
+    let root = root
+        .canonicalize()
+        .map_err(|error| format!("{}: {error}", root.display()))?;
+    if !root.join("Cargo.toml").is_file() {
+        return Err(format!("{} is not a Cargo workspace", root.display()));
+    }
+    run_cargo_tests(&root, package).await
+}
+
+pub(super) async fn build(
+    root: &Path,
+    package: Option<&str>,
+    bin: Option<&str>,
+    release: bool,
+) -> Result<PathBuf, String> {
+    let root = root
+        .canonicalize()
+        .map_err(|error| format!("{}: {error}", root.display()))?;
+    if !root.join("Cargo.toml").is_file() {
+        return Err(format!("{} is not a Cargo workspace", root.display()));
+    }
+    let app = cargo::discover(&root, package, bin).await?;
+    build_application(&root, &app, release).await
+}
+
 async fn shutdown_signal() -> Result<(), String> {
     #[cfg(unix)]
     {
@@ -189,11 +215,11 @@ impl Session {
             super::config::load_application_config(&config).map_err(|e| ("Configuration", e))?;
         }
         if self.tests {
-            run_cargo_tests(&self.root)
+            run_cargo_tests(&self.root, None)
                 .await
                 .map_err(|e| ("Tests", e))?;
         }
-        build_application(&self.root, &self.app)
+        build_application(&self.root, &self.app, false)
             .await
             .map_err(|e| ("Build", e))
     }

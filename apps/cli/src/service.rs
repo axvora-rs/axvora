@@ -12,7 +12,7 @@ use super::file_ops::{atomic_write, write_new_file};
 
 mod compose;
 mod manifests;
-pub(super) use compose::compose;
+pub(crate) use compose::{AppService, compose, compose_topology};
 pub(super) use manifests::{service_manifests, service_manifests_at};
 pub(super) use remove::add_workspace_member;
 use remove::configured_service_enabled;
