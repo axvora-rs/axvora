@@ -43,18 +43,11 @@ Keep your business logic at the center — not the infrastructure surrounding it
 
 ### Prerequisites
 
-- Rust **1.94 or newer** (MSRV; edition 2024). The repository's
-  `rust-toolchain.toml` pins `stable`, which must satisfy the MSRV.
-- Git, if working from a checkout.
-- Docker or compatible infrastructure only for examples and integration tests that require external services.
+- Rust **1.94 or newer**
+- Git, if working from a checkout
+- Docker or compatible infrastructure only for examples and integration tests that require external services
 
 ### Install from crates.io
-
-The authoritative line is `0.2.1`. Always pin it explicitly: a bare
-`cargo add axvora` resolves the historical `0.2.0` artifact, which is a
-premature release kept only for transparency (see
-[`docs/version-policy.md`](docs/version-policy.md)). AXVORA is pre-1.0: APIs
-may change between minor releases.
 
 ```toml
 [dependencies]
@@ -62,6 +55,8 @@ axvora = "0.2.1"
 # Opt in to capabilities, e.g.:
 # axvora = { version = "0.2.1", features = ["sqlite", "security", "jobs"] }
 ```
+
+Requires Rust 1.94 or newer. Pre-1.0: APIs may change between minor releases.
 
 The `axvora` facade's default feature set is empty beyond the host/core;
 each capability (database providers, auth, messaging, storage, AI, …) is
