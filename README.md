@@ -50,15 +50,17 @@ Keep your business logic at the center — not the infrastructure surrounding it
 
 ### Install from crates.io
 
-The published line is `0.0.1` (2026-12-06). There is no GitHub release/tag
-yet — crates.io is the version record. AXVORA is pre-1.0: APIs may change
-between minor releases.
+The authoritative line is `0.2.1`. Always pin it explicitly: a bare
+`cargo add axvora` resolves the historical `0.2.0` artifact, which is a
+premature release kept only for transparency (see
+[`docs/version-policy.md`](docs/version-policy.md)). AXVORA is pre-1.0: APIs
+may change between minor releases.
 
 ```toml
 [dependencies]
-axvora = "0.0.1"
+axvora = "0.2.1"
 # Opt in to capabilities, e.g.:
-# axvora = { version = "0.0.1", features = ["sqlite", "security", "jobs"] }
+# axvora = { version = "0.2.1", features = ["sqlite", "security", "jobs"] }
 ```
 
 The `axvora` facade's default feature set is empty beyond the host/core;
