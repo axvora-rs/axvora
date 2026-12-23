@@ -1,0 +1,32 @@
+{
+  "features": "default",
+  "generator": "rustdoc-json",
+  "items": {
+    "function axvora::builder": "fn builder() -> AxvoraBuilder",
+    "module axvora": "module",
+    "reexport ApplicationConfig": "axvora_host::configuration::types::ApplicationConfig (struct)",
+    "reexport Axvora": "axvora_host::application::Axvora (struct)",
+    "reexport AxvoraBuilder": "axvora_host::builder::AxvoraBuilder (struct)",
+    "reexport ConfigurationError": "axvora_host::configuration::error::ConfigurationError (enum)",
+    "reexport HostError": "axvora_host::error::HostError (enum)",
+    "reexport HttpService": "axvora_host::builder::HttpService (trait)",
+    "reexport RouteContract": "axvora_core::RouteContract (struct)",
+    "reexport RunningAxvora": "axvora_host::running::RunningAxvora (struct)",
+    "reexport Service": "axvora_core::Service (trait)",
+    "reexport ServiceContext": "axvora_core::ServiceContext (struct)",
+    "reexport ServiceDatabaseDependency": "axvora_core::ServiceDatabaseDependency (struct)",
+    "reexport ServiceDependency": "axvora_core::ServiceDependency (struct)",
+    "reexport ServiceDescriptor": "axvora_core::ServiceDescriptor (struct)",
+    "reexport ServiceEndpointSettings": "axvora_host::configuration::types::ServiceEndpointSettings (struct)",
+    "reexport ServiceId": "axvora_core::ServiceId (struct)",
+    "reexport ServiceSettings": "axvora_host::configuration::types::ServiceSettings (struct)",
+    "reexport axum": "axum (module)",
+    "reexport database": "axvora_db (module)",
+    "type axvora::Result": "type Result<T> = std::result::Result<T, HostError>"
+  },
+  "rustdoc_format_version": 61,
+  "schema": 2,
+  "target": "axvora",
+  "toolchain": "nightly-2026-12-15",
+  "version": "0.2.1"
+}
