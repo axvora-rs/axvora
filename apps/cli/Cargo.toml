@@ -18,6 +18,7 @@ doc = false
 bytes.workspace = true
 clap.workspace = true
 axvora-core.workspace = true
+axvora-crypto = { workspace = true, optional = true }
 axvora-host.workspace = true
 axvora-db.workspace = true
 http-body-util.workspace = true
@@ -48,6 +49,7 @@ path = "tests/service_extraction.rs"
 [features]
 default = []
 ai-config = ["axvora-host/ai-config"]
+crypto-config = ["axvora-host/crypto", "dep:axvora-crypto"]
 sqlite = ["axvora-db/sqlite", "sqlx/sqlite"]
 postgres = ["axvora-db/postgres", "sqlx/postgres"]
 mysql = ["axvora-db/mysql", "sqlx/mysql", "sqlx/mysql-rsa"]

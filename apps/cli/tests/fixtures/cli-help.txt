@@ -10,12 +10,17 @@ Commands:
   new       Create a standalone AXVORA application project
   doctor    Check the current application manifest, configuration, and service graph
   dev       Run the current application with watched rebuilds, tests, and readiness checks
+  test      Run workspace tests with bounded Cargo output
+  build     Build the selected application binary
+  add       Add a capability to the current AXVORA application
   config    Validate the application configuration file
   ai        Inspect optional AI configuration without activating providers
+  crypto    Inspect cryptographic policy and inventory without performing crypto operations
   service   Manage project services
   api       Discover and exercise local development API routes
   resource  Generate framework-aware application resources
   db        Inspect and check configured databases
+  deploy    Generate deployment artifacts
   help      Print this message or the help of the given subcommand(s)
 
 Options:
@@ -59,6 +64,68 @@ Options:
   -p, --package <PACKAGE>          Select a workspace member by Cargo package name
       --bin <BIN>                  Select the application binary when the package declares more than one
   -h, --help                       Print help
+
+=== axvora test ===
+Run workspace tests with bounded Cargo output
+
+Usage: axvora test [OPTIONS]
+
+Options:
+      --package <PACKAGE>  Test one workspace package instead of the whole workspace
+  -h, --help               Print help
+
+=== axvora build ===
+Build the selected application binary
+
+Usage: axvora build [OPTIONS]
+
+Options:
+      --package <PACKAGE>  Select a workspace member by Cargo package name
+      --bin <BIN>          Select the application binary when the package declares more than one
+      --release            Build with the release profile
+  -h, --help               Print help
+
+=== axvora add ===
+Add a capability to the current AXVORA application
+
+Usage: axvora add <COMMAND>
+
+Commands:
+  auth      Configure authentication and authorization for the application
+  database  Configure a database and enable its facade feature
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+=== axvora add auth ===
+Configure authentication and authorization for the application
+
+Usage: axvora add auth [OPTIONS]
+
+Options:
+      --jwt                  Also enable JWT bearer verification (`auth-jwt`)
+      --oidc                 Also enable OIDC discovery and JWKS fetching (`auth-oidc-http`)
+      --session              Also enable cookie sessions (`session`)
+      --csrf                 Also enable double-submit CSRF protection (`csrf`)
+      --remove               Remove the generated wiring and managed facade features instead
+      --file <FILE>          [default: axvora.toml]
+      --manifest <MANIFEST>  [default: Cargo.toml]
+  -h, --help                 Print help
+
+=== axvora add database ===
+Configure a database and enable its facade feature
+
+Usage: axvora add database [OPTIONS]
+
+Options:
+      --name <NAME>          [default: local]
+      --provider <PROVIDER>  Database provider: sqlite, postgres, or mysql
+      --url <URL>            Database URL or ${ENV_VAR} reference
+      --service <SERVICE>    Attach the database to this service (defaults to the only enabled service)
+      --file <FILE>          [default: axvora.toml]
+      --manifest <MANIFEST>  [default: Cargo.toml]
+  -h, --help                 Print help
 
 === axvora config ===
 Validate the application configuration file
@@ -104,6 +171,30 @@ Options:
       --profile <PROFILE>
       --json
   -h, --help               Print help
+
+=== axvora crypto ===
+Inspect cryptographic policy and inventory without performing crypto operations
+
+Usage: axvora crypto <COMMAND>
+
+Commands:
+  status  Validate the configured crypto policy and an optional inventory file
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+=== axvora crypto status ===
+Validate the configured crypto policy and an optional inventory file
+
+Usage: axvora crypto status [OPTIONS]
+
+Options:
+      --file <FILE>            [default: axvora.toml]
+      --profile <PROFILE>
+      --inventory <INVENTORY>  AXVORA crypto inventory JSON to validate
+      --json
+  -h, --help                   Print help
 
 === axvora service ===
 Manage project services
@@ -565,3 +656,69 @@ Options:
       --file <FILE>            [default: axvora.toml]
       --directory <DIRECTORY>
   -h, --help                   Print help
+
+=== axvora deploy ===
+Generate deployment artifacts
+
+Usage: axvora deploy <COMMAND>
+
+Commands:
+  dockerfile  Generate an OCI Dockerfile for container deployment (no overwrite)
+  container   Generate an OCI Dockerfile and optionally build the container image
+  compose     Generate a Docker Compose topology for the application and local services
+  native      Build the native release binary
+  help        Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+=== axvora deploy dockerfile ===
+Generate an OCI Dockerfile for container deployment (no overwrite)
+
+Usage: axvora deploy dockerfile [OPTIONS]
+
+Options:
+      --output <OUTPUT>  Output path for the generated Dockerfile [default: Dockerfile]
+      --bin <BIN>        Cargo binary name to run (defaults to package name)
+      --port <PORT>      Runtime port exposed by the container [default: 3000]
+      --copy <PATH>      Relative runtime asset to copy into the image (for example migrations); may be repeated
+  -h, --help             Print help
+
+=== axvora deploy container ===
+Generate an OCI Dockerfile and optionally build the container image
+
+Usage: axvora deploy container [OPTIONS]
+
+Options:
+      --dockerfile <DOCKERFILE>  Output path for the generated Dockerfile [default: Dockerfile]
+      --bin <BIN>                Cargo binary name to run (defaults to package name)
+      --port <PORT>              Runtime port exposed by the container [default: 3000]
+      --copy <PATH>              Relative runtime asset to copy into the image (for example migrations); may be repeated
+      --tag <TAG>                Image tag to build [default: axvora-app:latest]
+      --build                    Build the image after validating and writing the Dockerfile
+  -h, --help                     Print help
+
+=== axvora deploy compose ===
+Generate a Docker Compose topology for the application and local services
+
+Usage: axvora deploy compose [OPTIONS]
+
+Options:
+      --service <SERVICE>        Dependency service to include (postgres, mysql, redis, mailpit, rustfs); may be repeated
+      --output <OUTPUT>          Write the topology to a new file instead of stdout
+      --dockerfile <DOCKERFILE>  Dockerfile referenced by the application service [default: Dockerfile]
+      --port <PORT>              Runtime port published by the application service [default: 3000]
+  -h, --help                     Print help
+
+=== axvora deploy native ===
+Build the native release binary
+
+Usage: axvora deploy native [OPTIONS]
+
+Options:
+      --package <PACKAGE>  Select a workspace member by Cargo package name
+      --bin <BIN>          Select the application binary when the package declares more than one
+      --output <OUTPUT>    Install the release binary at this new path
+      --dry-run            Validate and describe the artifact without building
+      --json               Print a machine-readable JSON manifest
+  -h, --help               Print help

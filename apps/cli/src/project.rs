@@ -26,6 +26,23 @@ pub(super) fn framework_version() -> &'static str {
     env!("CARGO_PKG_VERSION")
 }
 
+/// Dependency line for a CLI running outside a framework checkout.
+///
+/// A git build knows its revision (`build.rs`) and pins it, so the generated
+/// project resolves from the public repository. A registry build can only name
+/// its own published version.
+pub(super) fn registry_dependency(features: &str) -> String {
+    match option_env!("AXVORA_GIT_REVISION") {
+        Some(revision) if revision.len() == 40 => format!(
+            "axvora = {{ git = \"https://github.com/axvora-rs/axvora\", rev = \"{revision}\"{features} }}"
+        ),
+        _ => format!(
+            "axvora = {{ version = \"{}\"{features} }}",
+            framework_version()
+        ),
+    }
+}
+
 pub(super) fn new_project(
     parent: &Path,
     framework_root: Option<&Path>,
@@ -86,17 +103,17 @@ pub(super) fn new_project(
             } else {
                 ""
             };
-            let mut dependencies = format!(
-                "axvora = {{ version = \"{}\"{features} }}",
-                framework_version()
-            );
+            let mut dependencies = registry_dependency(features);
             if sqlite {
                 dependencies.push_str("\nsqlx = { version = \"0.9.1\", default-features = false, features = [\"sqlite\", \"runtime-tokio\"] }\ntempfile = \"3\"");
             }
-            let note = format!(
-                "This project depends on AXVORA {} from crates.io.",
-                framework_version()
-            );
+            let note = match option_env!("AXVORA_GIT_REVISION") {
+                Some(_) => "This project pins the AXVORA facade to a git revision.".to_owned(),
+                None => format!(
+                    "This project depends on AXVORA {} from crates.io.",
+                    framework_version()
+                ),
+            };
             (edition, license, rust_version, dependencies, note)
         }
     };
@@ -247,7 +264,7 @@ fn service_struct_name(name: &str) -> String {
 mod tests {
     use std::{fs, path::Path};
 
-    use super::new_project;
+    use super::{new_project, registry_dependency};
 
     fn framework_root() -> &'static Path {
         Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -302,6 +319,50 @@ mod tests {
             fs::read(framework_root().join("Cargo.toml")).unwrap_or_default(),
             workspace_before
         );
+    }
+
+    #[test]
+    fn creates_registry_application_without_a_framework_checkout() {
+        let parent = tempfile::tempdir().unwrap_or_else(|error| panic!("{error}"));
+        let project = new_project(parent.path(), None, "registry-api", false, None)
+            .unwrap_or_else(|error| panic!("registry project generation should succeed: {error}"));
+
+        let manifest = fs::read_to_string(project.join("Cargo.toml"))
+            .unwrap_or_else(|error| panic!("{error}"));
+        assert!(!manifest.contains("path ="), "no workspace path dependency");
+        assert!(manifest.contains("axvora = {"));
+        assert!(project.join("axvora.toml").is_file());
+        assert!(project.join("src/main.rs").is_file());
+        assert!(project.join("services").is_dir());
+        let readme = fs::read_to_string(project.join("README.md")).unwrap_or_default();
+        assert!(!readme.contains("crates/axvora"));
+    }
+
+    #[test]
+    fn registry_scaffold_rejects_a_runtime_path() {
+        let parent = tempfile::tempdir().unwrap_or_else(|error| panic!("{error}"));
+        assert!(
+            new_project(
+                parent.path(),
+                None,
+                "demo",
+                false,
+                Some(Path::new("runtime"))
+            )
+            .is_err()
+        );
+    }
+
+    #[test]
+    fn registry_dependency_never_uses_a_workspace_path() {
+        let dependency = registry_dependency("");
+        assert!(!dependency.contains("path ="));
+        if option_env!("AXVORA_GIT_REVISION").is_some() {
+            assert!(dependency.contains("git = \"https://github.com/axvora-rs/axvora\""));
+            assert!(dependency.contains("rev ="));
+        } else {
+            assert!(dependency.contains(&format!("version = \"{}\"", env!("CARGO_PKG_VERSION"))));
+        }
     }
 
     #[test]

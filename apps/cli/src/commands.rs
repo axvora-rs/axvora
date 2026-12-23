@@ -4,11 +4,14 @@ use axvora_host::validate_service_graph;
 
 #[cfg(feature = "ai-config")]
 use super::cli::AiCommand;
+#[cfg(feature = "crypto-config")]
+use super::cli::CryptoCommand;
 
 use super::service::{
     compose, remove_service, scaffold_service, service_manifests, set_service_enabled,
 };
 use super::{
+    add,
     cli::{ApiCommand, Cli, Command, ConfigCommand, GraphFormat, ResourceCommand, ServiceCommand},
     config::load_application_config_for_profile,
     database, extract,
@@ -18,6 +21,9 @@ use super::{
 
 #[cfg(feature = "ai-config")]
 mod ai;
+#[cfg(feature = "crypto-config")]
+mod crypto;
+mod deploy;
 mod doctor;
 
 #[cfg(test)]
@@ -63,6 +69,21 @@ pub(super) async fn execute(cli: Cli) -> Result<(), String> {
             )
             .await
         }
+        Command::Test { package } => {
+            super::dev::run_tests(Path::new("."), package.as_deref()).await
+        }
+        Command::Build {
+            package,
+            bin,
+            release,
+        } => {
+            let path =
+                super::dev::build(Path::new("."), package.as_deref(), bin.as_deref(), release)
+                    .await?;
+            human_status(Signal::Success, &format!("Built {}", path.display()));
+            Ok(())
+        }
+        Command::Add { command } => add::execute(command),
         Command::Api { command } => match command {
             ApiCommand::Routes { json } => super::api::routes(Path::new("."), json),
             ApiCommand::Openapi { output } => {
@@ -128,6 +149,15 @@ pub(super) async fn execute(cli: Cli) -> Result<(), String> {
                 profile,
                 json,
             } => ai::status(&file, profile.as_deref(), json),
+        },
+        #[cfg(feature = "crypto-config")]
+        Command::Crypto { command } => match command {
+            CryptoCommand::Status {
+                file,
+                profile,
+                inventory,
+                json,
+            } => crypto::status(&file, profile.as_deref(), inventory.as_deref(), json),
         },
         Command::Service { command } => match command {
             ServiceCommand::Scaffold { name } => {
@@ -255,6 +285,6 @@ pub(super) async fn execute(cli: Cli) -> Result<(), String> {
             }
         },
         Command::Db { command } => database::execute_database(command).await,
-        Command::Deploy { command } => deploy::execute(command),
+        Command::Deploy { command } => deploy::execute(command).await,
     }
 }

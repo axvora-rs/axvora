@@ -2,6 +2,7 @@ use std::process::ExitCode;
 
 use clap::Parser;
 
+mod add;
 mod api;
 mod api_test;
 mod cli;

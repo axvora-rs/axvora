@@ -55,6 +55,29 @@ pub(super) enum Command {
         #[arg(long)]
         bin: Option<String>,
     },
+    /// Run workspace tests with bounded Cargo output.
+    Test {
+        /// Test one workspace package instead of the whole workspace.
+        #[arg(long)]
+        package: Option<String>,
+    },
+    /// Build the selected application binary.
+    Build {
+        /// Select a workspace member by Cargo package name.
+        #[arg(long)]
+        package: Option<String>,
+        /// Select the application binary when the package declares more than one.
+        #[arg(long)]
+        bin: Option<String>,
+        /// Build with the release profile.
+        #[arg(long)]
+        release: bool,
+    },
+    /// Add a capability to the current AXVORA application.
+    Add {
+        #[command(subcommand)]
+        command: AddCommand,
+    },
     /// Validate the application configuration file.
     Config {
         #[command(subcommand)]
@@ -65,6 +88,12 @@ pub(super) enum Command {
     Ai {
         #[command(subcommand)]
         command: AiCommand,
+    },
+    /// Inspect cryptographic policy and inventory without performing crypto operations.
+    #[cfg(feature = "crypto-config")]
+    Crypto {
+        #[command(subcommand)]
+        command: CryptoCommand,
     },
     /// Manage project services.
     Service {
@@ -95,7 +124,7 @@ pub(super) enum Command {
 
 #[derive(Debug, Subcommand)]
 pub(super) enum DeployCommand {
-    /// Generate a Dockerfile for container deployment (no overwrite).
+    /// Generate an OCI Dockerfile for container deployment (no overwrite).
     Dockerfile {
         /// Output path for the generated Dockerfile.
         #[arg(long, default_value = "Dockerfile")]
@@ -106,6 +135,63 @@ pub(super) enum DeployCommand {
         /// Runtime port exposed by the container.
         #[arg(long, default_value_t = 3000)]
         port: u16,
+        /// Relative runtime asset to copy into the image (for example migrations); may be repeated.
+        #[arg(long = "copy", value_name = "PATH", action = clap::ArgAction::Append)]
+        copy_paths: Vec<PathBuf>,
+    },
+    /// Generate an OCI Dockerfile and optionally build the container image.
+    Container {
+        /// Output path for the generated Dockerfile.
+        #[arg(long, default_value = "Dockerfile")]
+        dockerfile: PathBuf,
+        /// Cargo binary name to run (defaults to package name).
+        #[arg(long)]
+        bin: Option<String>,
+        /// Runtime port exposed by the container.
+        #[arg(long, default_value_t = 3000)]
+        port: u16,
+        /// Relative runtime asset to copy into the image (for example migrations); may be repeated.
+        #[arg(long = "copy", value_name = "PATH", action = clap::ArgAction::Append)]
+        copy_paths: Vec<PathBuf>,
+        /// Image tag to build.
+        #[arg(long, default_value = "axvora-app:latest")]
+        tag: String,
+        /// Build the image after validating and writing the Dockerfile.
+        #[arg(long)]
+        build: bool,
+    },
+    /// Generate a Docker Compose topology for the application and local services.
+    Compose {
+        /// Dependency service to include (postgres, mysql, redis, mailpit, rustfs); may be repeated.
+        #[arg(long = "service", value_name = "SERVICE", action = clap::ArgAction::Append)]
+        services: Vec<String>,
+        /// Write the topology to a new file instead of stdout.
+        #[arg(long)]
+        output: Option<PathBuf>,
+        /// Dockerfile referenced by the application service.
+        #[arg(long, default_value = "Dockerfile")]
+        dockerfile: PathBuf,
+        /// Runtime port published by the application service.
+        #[arg(long, default_value_t = 3000)]
+        port: u16,
+    },
+    /// Build the native release binary.
+    Native {
+        /// Select a workspace member by Cargo package name.
+        #[arg(long)]
+        package: Option<String>,
+        /// Select the application binary when the package declares more than one.
+        #[arg(long)]
+        bin: Option<String>,
+        /// Install the release binary at this new path.
+        #[arg(long)]
+        output: Option<PathBuf>,
+        /// Validate and describe the artifact without building.
+        #[arg(long)]
+        dry_run: bool,
+        /// Print a machine-readable JSON manifest.
+        #[arg(long)]
+        json: bool,
     },
 }
 
@@ -118,6 +204,67 @@ pub(super) enum AiCommand {
         file: PathBuf,
         #[arg(long)]
         profile: Option<String>,
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+#[derive(Debug, Subcommand)]
+pub(super) enum AddCommand {
+    /// Configure authentication and authorization for the application.
+    Auth {
+        /// Also enable JWT bearer verification (`auth-jwt`).
+        #[arg(long)]
+        jwt: bool,
+        /// Also enable OIDC discovery and JWKS fetching (`auth-oidc-http`).
+        #[arg(long)]
+        oidc: bool,
+        /// Also enable cookie sessions (`session`).
+        #[arg(long)]
+        session: bool,
+        /// Also enable double-submit CSRF protection (`csrf`).
+        #[arg(long)]
+        csrf: bool,
+        /// Remove the generated wiring and managed facade features instead.
+        #[arg(long, conflicts_with_all = ["jwt", "oidc", "session", "csrf"])]
+        remove: bool,
+        #[arg(long, default_value = "axvora.toml")]
+        file: PathBuf,
+        #[arg(long, default_value = "Cargo.toml")]
+        manifest: PathBuf,
+    },
+    /// Configure a database and enable its facade feature.
+    Database {
+        #[arg(long, default_value = "local")]
+        name: String,
+        /// Database provider: sqlite, postgres, or mysql.
+        #[arg(long)]
+        provider: Option<String>,
+        /// Database URL or ${ENV_VAR} reference.
+        #[arg(long)]
+        url: Option<String>,
+        /// Attach the database to this service (defaults to the only enabled service).
+        #[arg(long)]
+        service: Option<String>,
+        #[arg(long, default_value = "axvora.toml")]
+        file: PathBuf,
+        #[arg(long, default_value = "Cargo.toml")]
+        manifest: PathBuf,
+    },
+}
+
+#[cfg(feature = "crypto-config")]
+#[derive(Debug, Subcommand)]
+pub(super) enum CryptoCommand {
+    /// Validate the configured crypto policy and an optional inventory file.
+    Status {
+        #[arg(long, default_value = "axvora.toml")]
+        file: PathBuf,
+        #[arg(long)]
+        profile: Option<String>,
+        /// AXVORA crypto inventory JSON to validate.
+        #[arg(long)]
+        inventory: Option<PathBuf>,
         #[arg(long)]
         json: bool,
     },

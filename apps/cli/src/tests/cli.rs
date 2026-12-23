@@ -53,6 +53,130 @@ fn parses_development_workspace_options() {
 }
 
 #[test]
+fn parses_add_database_options() {
+    assert!(Cli::try_parse_from(["axvora", "add", "database"]).is_ok());
+    assert!(
+        Cli::try_parse_from([
+            "axvora",
+            "add",
+            "database",
+            "--name",
+            "main",
+            "--provider",
+            "postgres",
+            "--url",
+            "${DATABASE_URL}",
+            "--service",
+            "orders",
+        ])
+        .is_ok()
+    );
+}
+
+#[test]
+fn parses_test_and_build_workflow_commands() {
+    assert!(Cli::try_parse_from(["axvora", "test"]).is_ok());
+    assert!(Cli::try_parse_from(["axvora", "test", "--package", "orders"]).is_ok());
+    assert!(Cli::try_parse_from(["axvora", "build"]).is_ok());
+    assert!(
+        Cli::try_parse_from([
+            "axvora",
+            "build",
+            "--package",
+            "orders",
+            "--bin",
+            "server",
+            "--release",
+        ])
+        .is_ok()
+    );
+}
+
+#[cfg(feature = "crypto-config")]
+#[test]
+fn parses_crypto_status_options() {
+    assert!(Cli::try_parse_from(["axvora", "crypto", "status"]).is_ok());
+    assert!(
+        Cli::try_parse_from([
+            "axvora",
+            "crypto",
+            "status",
+            "--file",
+            "config/app.toml",
+            "--profile",
+            "production",
+            "--inventory",
+            "crypto-inventory.json",
+            "--json",
+        ])
+        .is_ok()
+    );
+}
+
+#[test]
+fn parses_deployment_artifact_options() {
+    assert!(Cli::try_parse_from(["axvora", "deploy", "dockerfile"]).is_ok());
+    assert!(
+        Cli::try_parse_from([
+            "axvora",
+            "deploy",
+            "dockerfile",
+            "--output",
+            "deploy/Dockerfile",
+            "--bin",
+            "sales-api",
+            "--port",
+            "8080",
+        ])
+        .is_ok()
+    );
+    assert!(Cli::try_parse_from(["axvora", "deploy", "dockerfile", "--port", "70000"]).is_err());
+    assert!(
+        Cli::try_parse_from([
+            "axvora",
+            "deploy",
+            "container",
+            "--tag",
+            "registry.example.com/team/app:1.2.3",
+            "--build",
+        ])
+        .is_ok()
+    );
+    assert!(
+        Cli::try_parse_from([
+            "axvora",
+            "deploy",
+            "compose",
+            "--service",
+            "postgres",
+            "--service",
+            "redis",
+            "--output",
+            "compose.yaml",
+            "--port",
+            "8080",
+        ])
+        .is_ok()
+    );
+    assert!(
+        Cli::try_parse_from([
+            "axvora",
+            "deploy",
+            "native",
+            "--package",
+            "orders",
+            "--bin",
+            "orders-api",
+            "--output",
+            "dist/orders-api",
+            "--dry-run",
+            "--json",
+        ])
+        .is_ok()
+    );
+}
+
+#[test]
 fn parses_resource_scaffolding_and_dry_run() {
     assert!(Cli::try_parse_from(["axvora", "resource", "scaffold", "accounts"]).is_ok());
     assert!(
@@ -168,11 +292,37 @@ fn doctor_reports_invalid_configuration_without_echoing_file_contents() {
 
     assert_eq!(report["ok"], false);
     assert!(report["checks"].as_array().is_some_and(|checks| {
-        checks
-            .iter()
-            .any(|check| check["name"] == "application-config" && check["status"] == "failed")
+        checks.iter().any(|check| {
+            check["name"] == "application-config"
+                && check["status"] == "failed"
+                && check["remediation"]
+                    .as_str()
+                    .is_some_and(|remediation| remediation.contains("axvora config check"))
+        })
     }));
     assert!(!output.contains("private-marker"));
+}
+
+#[test]
+fn doctor_reports_remediation_for_every_failure() {
+    let directory = tempfile::tempdir().unwrap_or_else(|error| panic!("{error}"));
+    let root = directory.path();
+    let report = doctor_report(root, &root.join("axvora.toml"));
+    assert_eq!(report["ok"], false);
+    let checks = report["checks"]
+        .as_array()
+        .unwrap_or_else(|| panic!("checks array"));
+    assert!(!checks.is_empty());
+    for check in checks {
+        if check["status"] == "failed" {
+            assert!(
+                check["remediation"]
+                    .as_str()
+                    .is_some_and(|remediation| !remediation.trim().is_empty()),
+                "{check}"
+            );
+        }
+    }
 }
 
 #[test]
