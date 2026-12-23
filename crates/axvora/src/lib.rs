@@ -3,6 +3,11 @@
 //! The facade re-exports the host, the service contracts, and every optional
 //! capability behind a matching Cargo feature. Enable only what an application
 //! needs; disabled capabilities add no dependency and no code.
+//!
+//! `ai-memory-privacy` exposes purpose-bound `ai::memory::ClassifiedMemory`
+//! together with the collection policies in `audit::privacy` and tenant IDs
+//! in `tenancy`. Compose with `ai-memory-sqlite` or `ai-memory-postgres` for
+//! persistence. These controls apply to callers using `ClassifiedMemory`.
 
 pub use axum;
 pub use axvora_core::{
