@@ -1,6 +1,6 @@
 # Migration notes
 
-Every breaking change reported by `tools/api-compat/api_compat.py check` must be
+Every breaking change reported by `tools/axvora-check (api-compat) check` must be
 covered here before the change can land. The checker treats a breaking item as
 covered when its exact identifier appears in backticks anywhere in this file.
 

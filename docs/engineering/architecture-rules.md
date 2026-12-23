@@ -19,7 +19,7 @@ Dependencies must point toward stable contracts. Avoid cycles, hidden cross-crat
 
 ## Modularity evidence
 
-`tools/modularity/modularity.py` records V-EVID-01 for the facade and CLI. From
+`tools/axvora-check (modularity)` records V-EVID-01 for the facade and CLI. From
 this repository:
 
 ```sh

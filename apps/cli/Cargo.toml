@@ -46,6 +46,11 @@ required-features = ["ai-config"]
 name = "service_extraction"
 path = "tests/service_extraction.rs"
 
+[[test]]
+name = "workbench_sqlite"
+path = "tests/workbench_sqlite.rs"
+required-features = ["sqlite-migrations"]
+
 [features]
 default = []
 ai-config = ["axvora-host/ai-config"]

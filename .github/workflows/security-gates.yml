@@ -1,7 +1,7 @@
 name: Security gates
 
 # V-SC-15: release gates are driven by the versioned coordinator policy in
-# ci/security-gates.json and evaluated by tools/security-gates/check_gates.py.
+# ci/security-gates.json and evaluated by tools/ecosystem-cli (security-gates).
 # The policy lives at the AXVORA ecosystem root, so this workflow activates
 # when it runs in a checkout that contains that tree (coordinator CI or the
 # reusable call below). In a single product repository it reports a notice and
@@ -56,26 +56,32 @@ jobs:
             echo "::notice::No gate policy at $GATE_ROOT/$GATE_POLICY; this checkout is not the coordinator tree."
           fi
 
+      - name: Install Rust toolchain
+        if: steps.policy.outputs.present == 'true'
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1 (stable)
+        with:
+          toolchain: stable
+
       - name: Validate the gate policy and its commands
         if: steps.policy.outputs.present == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          python3 tools/security-gates/check_gates.py \
-            --root "$GATE_ROOT" --policy "$GATE_POLICY" validate
+          cargo run --offline --quiet --manifest-path "$GATE_ROOT/tools/ecosystem-cli/Cargo.toml" -- \
+            --root "$GATE_ROOT" security-gates validate --policy "$GATE_POLICY"
 
       - name: Prove the evaluator rejects bad policies
         if: steps.policy.outputs.present == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          python3 tools/security-gates/check_gates.py \
-            --root "$GATE_ROOT" --policy "$GATE_POLICY" --self-test
+          cargo run --offline --quiet --manifest-path "$GATE_ROOT/tools/ecosystem-cli/Cargo.toml" -- \
+            --root "$GATE_ROOT" security-gates --self-test
 
       - name: Run the required security gates
         if: steps.policy.outputs.present == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          python3 tools/security-gates/check_gates.py \
-            --root "$GATE_ROOT" --policy "$GATE_POLICY" run --overall-budget 2100
+          cargo run --offline --quiet --manifest-path "$GATE_ROOT/tools/ecosystem-cli/Cargo.toml" -- \
+            --root "$GATE_ROOT" security-gates run --policy "$GATE_POLICY" --overall-budget 2100

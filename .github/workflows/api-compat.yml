@@ -38,8 +38,8 @@ jobs:
         with:
           save-if: ${{ github.ref == 'refs/heads/master' }}
       - name: Self-test the API checker
-        run: python3 tools/api-compat/api_compat.py check --self-test
+        run: cargo run --offline --quiet --manifest-path tools/axvora-check/Cargo.toml -- api-compat check --self-test
       - name: Check the public API against the baseline
         # Fails on any removed or changed public item whose exact identifier is
         # not recorded in api-baseline/MIGRATION_NOTES.md.
-        run: python3 tools/api-compat/api_compat.py check
+        run: cargo run --offline --quiet --manifest-path tools/axvora-check/Cargo.toml -- api-compat check

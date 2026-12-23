@@ -1,0 +1,28 @@
+[package]
+name = "axvora-check"
+version = "0.2.1"
+edition = "2024"
+rust-version = "1.94"
+publish = false
+license = "Apache-2.0"
+description = "AXVORA facade gates: learning-docs, modularity, api-compat"
+
+[[bin]]
+name = "axvora-check"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+regex = "1"
+serde_json = "1"
+tempfile = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+# Tooling CLI: static Regex::new and self-test fixtures use expect/unwrap.
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "allow"
+expect_used = "allow"
+dbg_macro = "warn"

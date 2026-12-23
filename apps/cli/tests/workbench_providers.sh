@@ -68,12 +68,15 @@ export MYSQL_PWD=$password
 docker exec -e MYSQL_PWD "$my" mysql -uworkbench ax_test -e "$sql"
 docker exec -e MYSQL_PWD "$ma" mariadb -uworkbench ax_test -e "$sql"
 for db in pg my ma; do
-  "$cli" db schema "$db" --json | python3 -c 'import json,sys; assert json.load(sys.stdin)["tables"][0]["name"]=="samples"'
-  "$cli" db rows "$db" --table samples --limit 1 --offset 1 --json | python3 -c 'import json,sys; assert json.load(sys.stdin)["rows"]==[{"id":"2","label":"second"}]'
-  "$cli" db rows "$db" --table samples --filter label=first --json | python3 -c 'import json,sys; assert json.load(sys.stdin)["rows"]==[{"id":"1","label":"first"}]'
+  "$cli" db schema "$db" --json | jq -e '.tables[0].name == "samples"' >/dev/null
+  "$cli" db rows "$db" --table samples --limit 1 --offset 1 --json \
+    | jq -e '.rows == [{"id":"2","label":"second"}]' >/dev/null
+  "$cli" db rows "$db" --table samples --filter label=first --json \
+    | jq -e '.rows == [{"id":"1","label":"first"}]' >/dev/null
 done
 cd "$root"
 cargo test --manifest-path "$root/enterprise/Cargo.toml" --locked -p axvora-notifications --features smtp --test smtp_live -- --ignored --test-threads=1
-curl --noproxy '*' -fsS --max-time 5 "http://127.0.0.1:$mail_port/api/v1/messages" | python3 -c 'import json,sys; assert json.load(sys.stdin)["messages"][0]["Subject"]=="AXVORA synthetic provider check"'
+curl --noproxy '*' -fsS --max-time 5 "http://127.0.0.1:$mail_port/api/v1/messages" \
+  | jq -e '.messages[0].Subject == "AXVORA synthetic provider check"' >/dev/null
 cd "$root"
 cargo test --manifest-path "$root/data/Cargo.toml" --locked -p axvora-db --features postgres,mysql,migrations --test relational -- --ignored --test-threads=1

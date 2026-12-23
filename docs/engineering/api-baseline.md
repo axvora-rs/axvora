@@ -9,7 +9,7 @@ with [CONTRACT_VERSIONING.md](../../../CONTRACT_VERSIONING.md) and
 
 | Path | Purpose |
 |---|---|
-| `tools/api-compat/api_compat.py` | Snapshot, compare, classify and gate public API changes. |
+| `tools/axvora-check (api-compat)` | Snapshot, compare, classify and gate public API changes. |
 | `api-baseline/axvora/<version>-<features>.json` | Facade baseline per crate version and feature set. |
 | `api-baseline/axvora-cli/<version>.json` | CLI baseline per crate version. |
 | `api-baseline/MIGRATION_NOTES.md` | Required note for every deliberate breaking change. |
@@ -26,7 +26,7 @@ is that re-exports are tracked by target path and kind, while signature changes
 1. **Before changing a public item**, run the checker to see the current state:
 
    ```sh
-   python3 tools/api-compat/api_compat.py check
+   cargo run -p axvora-check -- api-compat check
    ```
 
 2. **Make the change.** Additions are accepted automatically. A removal or a
@@ -42,7 +42,7 @@ is that re-exports are tracked by target path and kind, while signature changes
    review the diff before committing:
 
    ```sh
-   python3 tools/api-compat/api_compat.py snapshot
+   cargo run -p axvora-check -- api-compat snapshot
    git diff -- api-baseline
    ```
 
@@ -53,7 +53,7 @@ is that re-exports are tracked by target path and kind, while signature changes
 6. **Verify the checker itself** after editing it:
 
    ```sh
-   python3 tools/api-compat/api_compat.py check --self-test
+   cargo run -p axvora-check -- api-compat check --self-test
    ```
 
 ## Coverage today (local baseline)
@@ -118,7 +118,7 @@ local baselines; the snapshot checker stays as the per-commit gate.
 on pushes to `master`. The normal build stays on stable
 (`rust-toolchain.toml`); the job installs `nightly-2026-12-15` only for rustdoc
 JSON generation, then runs the checker self-test and
-`python3 tools/api-compat/api_compat.py check`. A pull request fails when a
+`cargo run -p axvora-check -- api-compat check`. A pull request fails when a
 public item is removed or changed and its exact identifier is not recorded in
 `api-baseline/MIGRATION_NOTES.md`.
 
