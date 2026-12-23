@@ -1,0 +1,81 @@
+name: Security gates
+
+# V-SC-15: release gates are driven by the versioned coordinator policy in
+# ci/security-gates.json and evaluated by tools/security-gates/check_gates.py.
+# The policy lives at the AXVORA ecosystem root, so this workflow activates
+# when it runs in a checkout that contains that tree (coordinator CI or the
+# reusable call below). In a single product repository it reports a notice and
+# skips instead of failing, because the policy is not vendored there.
+
+on:
+  pull_request:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      root:
+        description: Coordinator root containing ci/security-gates.json and the justfile
+        required: false
+        type: string
+        default: '.'
+      policy:
+        description: Policy path relative to root
+        required: false
+        type: string
+        default: 'ci/security-gates.json'
+
+concurrency:
+  group: security-gates-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  security-gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GATE_ROOT: ${{ inputs.root || '.' }}
+      GATE_POLICY: ${{ inputs.policy || 'ci/security-gates.json' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Locate the versioned gate policy
+        id: policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f "$GATE_ROOT/$GATE_POLICY" ]]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No gate policy at $GATE_ROOT/$GATE_POLICY; this checkout is not the coordinator tree."
+          fi
+
+      - name: Validate the gate policy and its commands
+        if: steps.policy.outputs.present == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/security-gates/check_gates.py \
+            --root "$GATE_ROOT" --policy "$GATE_POLICY" validate
+
+      - name: Prove the evaluator rejects bad policies
+        if: steps.policy.outputs.present == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/security-gates/check_gates.py \
+            --root "$GATE_ROOT" --policy "$GATE_POLICY" --self-test
+
+      - name: Run the required security gates
+        if: steps.policy.outputs.present == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/security-gates/check_gates.py \
+            --root "$GATE_ROOT" --policy "$GATE_POLICY" run --overall-budget 2100
