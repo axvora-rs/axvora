@@ -17,6 +17,7 @@ api-baseline/**
 apps/**
 crates/**
 deny.toml
+.cargo/audit.toml
 docs/**
 justfile
 rust-toolchain.toml

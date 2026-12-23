@@ -363,28 +363,46 @@ mod tests {
 
     #[test]
     fn path_project_patches_peers_to_the_local_checkout() {
-        let parent = tempfile::tempdir().unwrap_or_else(|error| panic!("{error}"));
-        let project = new_project(
-            parent.path(),
-            Some(framework_root()),
-            "patched-api",
-            false,
-            None,
+        // Build a synthetic coordinator so this assertion holds in isolated CI
+        // checkouts (no sibling `.cargo/config.toml`) as well as the full
+        // coordinator tree used for local development.
+        let coordinator = tempfile::tempdir().unwrap_or_else(|error| panic!("{error}"));
+        fs::create_dir_all(coordinator.path().join(".cargo"))
+            .unwrap_or_else(|error| panic!("{error}"));
+        fs::write(
+            coordinator.path().join(".cargo/config.toml"),
+            "[patch.\"https://github.com/axvora-rs/foundation\"]\naxvora-core = { path = \"foundation/crates/axvora-core\" }\n",
         )
-        .unwrap_or_else(|error| panic!("project generation should succeed: {error}"));
+        .unwrap_or_else(|error| panic!("{error}"));
+        let framework = coordinator.path().join("axvora");
+        #[cfg(unix)]
+        {
+            std::os::unix::fs::symlink(framework_root(), &framework)
+                .unwrap_or_else(|error| panic!("link framework into coordinator: {error}"));
+        }
+        #[cfg(not(unix))]
+        {
+            let _ = framework;
+            return;
+        }
+
+        let parent = tempfile::tempdir().unwrap_or_else(|error| panic!("{error}"));
+        let project = new_project(parent.path(), Some(&framework), "patched-api", false, None)
+            .unwrap_or_else(|error| panic!("project generation should succeed: {error}"));
 
         let config = fs::read_to_string(project.join(".cargo/config.toml"))
             .unwrap_or_else(|error| panic!("generated patch config: {error}"));
-        let coordinator = framework_root()
-            .parent()
-            .unwrap_or_else(|| panic!("checkout must have a coordinator root"));
         assert!(config.contains("[patch."));
         assert!(
-            config.contains(&coordinator.display().to_string()),
-            "patch paths are absolute and rooted at the coordinator: {config}"
+            config.contains("foundation/crates/axvora-core"),
+            "patch embeds the coordinator crate path: {config}"
         );
         assert!(
-            !config.contains("path = \"axvora/"),
+            config.contains("path = \"/"),
+            "patch paths are absolute: {config}"
+        );
+        assert!(
+            !config.contains("path = \"axvora/") && !config.contains("path = \"foundation/"),
             "patch paths must not stay relative: {config}"
         );
     }
