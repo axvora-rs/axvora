@@ -24,7 +24,7 @@ toml = "0.8"
 toml_edit = "0.22"
 tempfile = "3"
 axvora-api = { version = "0.2.2", git = "https://github.com/axvora-rs/runtime", rev = "8cfd712da5e0d79f8cf8181f847f48981e66355b", default-features = false }
-axvora-ai = { version = "0.2.2", git = "https://github.com/axvora-rs/ai", rev = "dc9f3a841c8d5cff430f282f5580f7b35f52778a", default-features = false }
+axvora-ai = { version = "0.2.2", git = "https://github.com/axvora-rs/ai", rev = "508744bba09ba73c619764685a32496cc15444ef", default-features = false }
 axvora-audit = { version = "0.2.2", git = "https://github.com/axvora-rs/enterprise", rev = "7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b", default-features = false }
 axvora-auth = { version = "0.2.2", git = "https://github.com/axvora-rs/identity", rev = "bc8cac066ac6e2ea5967526843300674ef1be7d3", default-features = false }
 axvora-authz = { version = "0.2.2", git = "https://github.com/axvora-rs/identity", rev = "bc8cac066ac6e2ea5967526843300674ef1be7d3", default-features = false }

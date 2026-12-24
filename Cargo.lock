@@ -445,7 +445,7 @@ dependencies = [
 [[package]]
 name = "axvora-ai"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/ai?rev=dc9f3a841c8d5cff430f282f5580f7b35f52778a#dc9f3a841c8d5cff430f282f5580f7b35f52778a"
+source = "git+https://github.com/axvora-rs/ai?rev=508744bba09ba73c619764685a32496cc15444ef#508744bba09ba73c619764685a32496cc15444ef"
 dependencies = [
  "a2a-client-lf",
  "a2a-lf",
@@ -3914,9 +3914,9 @@ dependencies = [
 
 [[package]]
 name = "rmcp-macros"
-version = "3.17.0"
+version = "3.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "80492819308ea886d698c5a48eef8a717dbf54e8532ee02a81f904ed6cadae64"
+checksum = "770b1a7541a18229dcd4a79c60ef01b0ac44b6559cc93bb1b379df1eaf6cffa4"
 dependencies = [
  "darling",
  "proc-macro2",
