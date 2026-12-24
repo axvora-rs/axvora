@@ -7,26 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Release target
+## [0.2.2] - 2026-12-24
 
-- `0.2.1` - Stabilization & Hardening (supersedes the unpublished `0.0.2`).
-
-### Added
-
-- `axvora add auth [--jwt] [--oidc] [--session] [--csrf]` enables the `security` facade feature, generates deny-by-default authentication/authorization wiring, and wires it into `src/lib.rs`; `--remove` reverts the managed features and generated files.
-- `axvora add database` configures a database, attaches it to a service, and enables the matching facade feature.
-- `axvora test [--package NAME]` runs workspace tests with bounded Cargo output.
-- `axvora build [--package NAME] [--bin NAME] [--release]` builds the selected application binary.
-- `axvora deploy dockerfile` generates a reviewable multi-stage OCI Dockerfile without overwriting an existing path.
-- `axvora deploy container` generates the same OCI Dockerfile and, with `--build`, builds a tagged image only after validating Docker availability.
-- `axvora deploy compose` generates a Docker Compose topology for the application and selected local services.
-- `axvora deploy native` builds the release binary and can install it at a new path or emit a JSON artifact manifest.
-- `axvora crypto status` validates the configured crypto policy and an optional inventory file behind the `crypto-config` feature.
+Foundation Consolidation & Developer Adoption. Packages remain `axvora`, `axvora-cli`.
 
 ### Changed
 
-- Coordinated workspace version bump to `0.0.2` (superseded by the `0.2.1` stabilization release) (`526ce8b`)
-- Version policy: `0.0.1 -> 0.0.2 -> 0.2.1` is authoritative; the crates.io `0.1.0`/`0.2.0` artifacts are premature and preserved, never yanked.
+- Coordinated workspace version bump to `0.2.2`.
+- CLI `--sqlite` scaffold no longer calls removed `reseal_integrity` (fixes published 0.2.1 consumer defect).
 
 ## [0.0.1] - 2026-12-19
 
@@ -49,5 +37,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 These artifacts predate the corrected version policy. No `v0.1.0` or `v0.2.0` tag exists in this repository, and they are preserved for transparency - never yanked or deleted without explicit maintainer authorization. Their archive `.cargo_vcs_info.json` commits do not exist in this history (see `release/historical-archives.json`).
 
-[Unreleased]: https://github.com/axvora-rs/axvora/compare/v0.0.1...HEAD
+[Unreleased]: https://github.com/axvora-rs/axvora/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/axvora-rs/axvora/releases/tag/v0.2.2
 [0.0.1]: https://github.com/axvora-rs/axvora/releases/tag/v0.0.1
