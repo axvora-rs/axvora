@@ -276,13 +276,13 @@ fn refuses_an_unknown_service() -> Result<(), Box<dyn std::error::Error>> {
 #[test]
 fn converts_a_string_dependency_to_a_feature_table() -> Result<(), Box<dyn std::error::Error>> {
     let manifest_source =
-        "[package]\nname = \"app\"\nversion = \"0.1.0\"\n\n[dependencies]\naxvora = \"0.0.1\"\n";
+        "[package]\nname = \"app\"\nversion = \"0.1.0\"\n\n[dependencies]\naxvora = \"0.2.1\"\n";
     let (_directory, manifest, config) = project(manifest_source, CONFIG)?;
     add_database(&config, &manifest, "local", Some("sqlite"), None, None)?;
     let manifest: toml::Value = toml::from_str(&fs::read_to_string(&manifest)?)?;
     assert_eq!(
         manifest["dependencies"]["axvora"]["version"].as_str(),
-        Some("0.0.1")
+        Some("0.2.1")
     );
     assert_eq!(
         manifest["dependencies"]["axvora"]["features"][0].as_str(),
