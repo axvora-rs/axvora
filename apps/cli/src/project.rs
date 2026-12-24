@@ -144,7 +144,11 @@ pub(super) fn new_project(
     };
     let provider = if sqlite {
         config.push_str("\n[databases.local]\nurl = \"sqlite://workbench.db?mode=rwc\"\n");
-        imports.push_str(if runtime.is_some() { "\nuse axvora_db as database;\nuse axvora_core::ServiceContext;\nuse axvora_host::RunningAxvora;" } else { "\nuse axvora::{database, ServiceContext, RunningAxvora};" });
+        imports.push_str(if runtime.is_some() {
+            "\nuse axvora_db as database;\nuse axvora_host::RunningAxvora;"
+        } else {
+            "\nuse axvora::{database, RunningAxvora};"
+        });
         "let builder = builder.register_database_provider(database::sqlite::SqliteProvider)?;"
     } else {
         ""
@@ -168,7 +172,7 @@ pub(super) fn new_project(
         "#[tokio::main]\nasync fn main() -> Result<(), Box<dyn std::error::Error>> {{\n    {logging}\n    {crate_name}::run().await\n}}\n"
     );
     let readme = format!(
-        "# {name}\n\nA minimal AXVORA application. Start it with `cargo run` and open <http://127.0.0.1:3000/>.\n\n{readme_note}\n"
+        "# {name}\n\nA minimal AXVORA application. Start it with `cargo run`, then open <http://127.0.0.1:3000/> and check <http://127.0.0.1:3000/health/live>. Override the listener with `AXVORA_LISTEN_ADDR` (for example `127.0.0.1:3001`).\n\n{readme_note}\n"
     );
 
     let created_metadata = super::file_ops::create_output_directory(&destination)?;
@@ -422,6 +426,33 @@ mod tests {
         assert!(project.join("services").is_dir());
         let readme = fs::read_to_string(project.join("README.md")).unwrap_or_default();
         assert!(!readme.contains("crates/axvora"));
+    }
+
+    #[test]
+    fn sqlite_registry_scaffold_matches_published_host_config_api() {
+        // Regression: published axvora-cli 0.2.1 emitted `reseal_integrity()` after
+        // host integrity digests were removed in runtime tip 31da0f73. Generated
+        // `--sqlite` apps must compile against crates.io ApplicationConfig.
+        let parent = tempfile::tempdir().unwrap_or_else(|error| panic!("{error}"));
+        let project = new_project(parent.path(), None, "sqlite-api", true, None)
+            .unwrap_or_else(|error| panic!("sqlite registry project should succeed: {error}"));
+        let library = fs::read_to_string(project.join("src/lib.rs"))
+            .unwrap_or_else(|error| panic!("{error}"));
+        assert!(
+            library.contains("pub async fn start_test()"),
+            "sqlite scaffold must emit start_test"
+        );
+        assert!(
+            !library.contains("reseal_integrity"),
+            "generated start_test must not call removed ApplicationConfig::reseal_integrity"
+        );
+        assert!(
+            library.contains("config.environment = \"test\""),
+            "isolated tests still set environment=test"
+        );
+        let manifest = fs::read_to_string(project.join("Cargo.toml"))
+            .unwrap_or_else(|error| panic!("{error}"));
+        assert!(manifest.contains("sqlite-migrations") || manifest.contains("sqlite"));
     }
 
     #[test]

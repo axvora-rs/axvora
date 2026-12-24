@@ -73,9 +73,10 @@ pub async fn start_test() -> Result<(RunningAxvora, tempfile::TempDir), Box<dyn 
     }
     config.environment = "test".into();
     config.databases[0].url = url.clone();
-    // Intentional test isolation mutates security-relevant fields (environment).
-    // Reseal so host composition can verify the trusted test configuration.
-    config.reseal_integrity();
+    // Host configuration integrity digests were removed from the published 0.2.1
+    // host API (runtime tip 31da0f73). Isolated tests may mutate environment and
+    // database URL directly; do not call a reseal helper that is not on the
+    // published ApplicationConfig surface.
     let pool = sqlx::SqlitePool::connect(&url).await?;
     database::sqlite::run_migrations(&pool, std::path::Path::new("migrations")).await?;
     pool.close().await;
