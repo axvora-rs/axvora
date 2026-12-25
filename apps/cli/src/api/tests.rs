@@ -14,14 +14,8 @@ fn discovers_and_orders_declared_service_routes() {
         ServiceId::new("catalog").unwrap_or_else(|error| panic!("{error}")),
         "1.0.0",
     );
-    service.routes.push(RouteContract {
-        method: "POST".to_owned(),
-        path: "/catalog".to_owned(),
-    });
-    service.routes.push(RouteContract {
-        method: "GET".to_owned(),
-        path: "/catalog".to_owned(),
-    });
+    service.routes.push(RouteContract::new("POST", "/catalog"));
+    service.routes.push(RouteContract::new("GET", "/catalog"));
     let routes = route_entries(&[&service]).unwrap_or_else(|error| panic!("{error}"));
     assert_eq!(routes.len(), 2);
     assert_eq!(routes[0].method, "GET");
@@ -49,6 +43,42 @@ fn exports_route_contracts_as_openapi_without_inventing_schemas() {
         "catalog"
     );
     assert!(document["paths"]["/catalog/{id}"]["get"]["requestBody"].is_null());
+    assert_eq!(
+        document["paths"]["/catalog/{id}"]["get"]["x-axvora-contract"],
+        "incomplete"
+    );
+    assert!(document["paths"]["/catalog/{id}"]["get"]["responses"]["default"].is_object());
+}
+
+#[test]
+fn exports_named_resource_v1_with_utoipa_schemas() {
+    let root = tempfile::tempdir().unwrap_or_else(|error| panic!("{error}"));
+    fs::create_dir_all(root.path().join("services/contacts"))
+        .unwrap_or_else(|error| panic!("{error}"));
+    fs::write(
+        root.path().join("services/contacts/service.toml"),
+        "id='contacts'\nversion='1.0.0'\n[workbench]\ncontract='named-resource-v1'\n[[routes]]\nmethod='GET'\npath='/contacts'\n[[routes]]\nmethod='POST'\npath='/contacts'\n[[routes]]\nmethod='GET'\npath='/contacts/{id}'\n[[routes]]\nmethod='PUT'\npath='/contacts/{id}'\n[[routes]]\nmethod='DELETE'\npath='/contacts/{id}'\n",
+    )
+    .unwrap_or_else(|error| panic!("{error}"));
+    let output = root.path().join("openapi.json");
+    openapi(root.path(), Some(Path::new(&output))).unwrap_or_else(|error| panic!("{error}"));
+    let document: serde_json::Value =
+        serde_json::from_slice(&fs::read(output).unwrap_or_else(|error| panic!("{error}")))
+            .unwrap_or_else(|error| panic!("{error}"));
+    let post = &document["paths"]["/contacts"]["post"];
+    assert_eq!(post["x-axvora-contract"], "named-resource-v1");
+    assert_eq!(
+        post["requestBody"]["content"]["application/json"]["schema"]["properties"]["name"]["type"],
+        "string"
+    );
+    let created = &post["responses"]["201"]["content"]["application/json"]["schema"];
+    assert_eq!(created["properties"]["id"]["type"], "integer");
+    assert_eq!(created["properties"]["name"]["type"], "string");
+    let get = &document["paths"]["/contacts/{id}"]["get"];
+    assert_eq!(get["parameters"][0]["name"], "id");
+    assert_eq!(get["parameters"][0]["schema"]["type"], "integer");
+    // no false security claims
+    assert!(post.get("security").is_none());
 }
 
 #[test]

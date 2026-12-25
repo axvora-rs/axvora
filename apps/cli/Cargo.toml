@@ -19,7 +19,7 @@ bytes.workspace = true
 clap.workspace = true
 axvora-core.workspace = true
 axvora-crypto = { workspace = true, optional = true }
-axvora-host.workspace = true
+axvora-host = { workspace = true, features = ["openapi"] }
 axvora-db.workspace = true
 http-body-util.workspace = true
 hyper.workspace = true

@@ -231,9 +231,9 @@ dependencies = [
 
 [[package]]
 name = "async-compression"
-version = "0.4.54"
+version = "0.4.55"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0c31224bd2c09447484a1143f2fc1d871eb405789859c8e5470a3e7f95f40a18"
+checksum = "3f5ec8acf5788853e6c93500e39eb1e2b92d86ea059aa070827f37eca6878f84"
 dependencies = [
  "compression-codecs",
  "compression-core",
@@ -445,7 +445,6 @@ dependencies = [
 [[package]]
 name = "axvora-ai"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/ai?rev=508744bba09ba73c619764685a32496cc15444ef#508744bba09ba73c619764685a32496cc15444ef"
 dependencies = [
  "a2a-client-lf",
  "a2a-lf",
@@ -474,7 +473,6 @@ dependencies = [
 [[package]]
 name = "axvora-api"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/runtime?rev=8cfd712da5e0d79f8cf8181f847f48981e66355b#8cfd712da5e0d79f8cf8181f847f48981e66355b"
 dependencies = [
  "axum",
  "bytes",
@@ -489,7 +487,6 @@ dependencies = [
 [[package]]
 name = "axvora-audit"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/enterprise?rev=7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b#7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b"
 dependencies = [
  "async-trait",
  "axvora-tenancy",
@@ -504,7 +501,6 @@ dependencies = [
 [[package]]
 name = "axvora-auth"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/identity?rev=bc8cac066ac6e2ea5967526843300674ef1be7d3#bc8cac066ac6e2ea5967526843300674ef1be7d3"
 dependencies = [
  "async-trait",
  "aws-lc-rs",
@@ -524,7 +520,6 @@ dependencies = [
 [[package]]
 name = "axvora-authz"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/identity?rev=bc8cac066ac6e2ea5967526843300674ef1be7d3#bc8cac066ac6e2ea5967526843300674ef1be7d3"
 dependencies = [
  "serde",
  "serde_json",
@@ -535,7 +530,6 @@ dependencies = [
 [[package]]
 name = "axvora-calendar"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/enterprise?rev=7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b#7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b"
 dependencies = [
  "jiff 1.1.1",
  "serde",
@@ -578,7 +572,6 @@ dependencies = [
 [[package]]
 name = "axvora-communication"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/runtime?rev=8cfd712da5e0d79f8cf8181f847f48981e66355b#8cfd712da5e0d79f8cf8181f847f48981e66355b"
 dependencies = [
  "async-trait",
  "axvora-core",
@@ -592,17 +585,16 @@ dependencies = [
 [[package]]
 name = "axvora-core"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/foundation?rev=740e63f71110591e518a2c8ad195ff0f9b701950#740e63f71110591e518a2c8ad195ff0f9b701950"
 dependencies = [
  "async-trait",
  "serde",
+ "serde_json",
  "thiserror",
 ]
 
 [[package]]
 name = "axvora-crypto"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/crypto?rev=9f189c6d01b8401fdacfe5ef30057bbb2427ca6e#9f189c6d01b8401fdacfe5ef30057bbb2427ca6e"
 dependencies = [
  "age-core",
  "axvora-age",
@@ -624,7 +616,6 @@ dependencies = [
 [[package]]
 name = "axvora-db"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/data?rev=d6b178787609688133cc2622e85045fc4fc46873#d6b178787609688133cc2622e85045fc4fc46873"
 dependencies = [
  "async-trait",
  "serde",
@@ -636,7 +627,6 @@ dependencies = [
 [[package]]
 name = "axvora-documents"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/enterprise?rev=7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b#7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b"
 dependencies = [
  "serde",
  "serde_json",
@@ -646,7 +636,6 @@ dependencies = [
 [[package]]
 name = "axvora-flags"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/enterprise?rev=7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b#7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b"
 dependencies = [
  "serde",
  "sha2 0.10.9",
@@ -656,7 +645,6 @@ dependencies = [
 [[package]]
 name = "axvora-host"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/runtime?rev=8cfd712da5e0d79f8cf8181f847f48981e66355b#8cfd712da5e0d79f8cf8181f847f48981e66355b"
 dependencies = [
  "axum",
  "axvora-api",
@@ -671,18 +659,19 @@ dependencies = [
  "getrandom 0.3.4",
  "jiff 1.1.1",
  "serde",
+ "serde_json",
  "sha2 0.10.9",
  "subtle",
  "thiserror",
  "tokio",
  "toml",
  "url",
+ "utoipa",
 ]
 
 [[package]]
 name = "axvora-i18n"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/enterprise?rev=7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b#7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b"
 dependencies = [
  "jiff 1.1.1",
  "serde",
@@ -692,7 +681,6 @@ dependencies = [
 [[package]]
 name = "axvora-integration"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/storage?rev=69506dcccd995c265746f514152bdd8b1f0e9d20#69506dcccd995c265746f514152bdd8b1f0e9d20"
 dependencies = [
  "async-trait",
  "hmac 0.12.1",
@@ -707,7 +695,6 @@ dependencies = [
 [[package]]
 name = "axvora-jobs"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/messaging?rev=6cfd32c1dc5249d7070d6cb58fe1cffc0ec02044#6cfd32c1dc5249d7070d6cb58fe1cffc0ec02044"
 dependencies = [
  "async-trait",
  "axvora-tenancy",
@@ -727,7 +714,6 @@ dependencies = [
 [[package]]
 name = "axvora-messaging"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/messaging?rev=6cfd32c1dc5249d7070d6cb58fe1cffc0ec02044#6cfd32c1dc5249d7070d6cb58fe1cffc0ec02044"
 dependencies = [
  "async-trait",
  "axvora-tenancy",
@@ -745,10 +731,10 @@ dependencies = [
 [[package]]
 name = "axvora-notifications"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/enterprise?rev=7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b#7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b"
 dependencies = [
  "async-trait",
  "jiff 1.1.1",
+ "lettre",
  "serde",
  "thiserror",
  "tokio",
@@ -758,7 +744,6 @@ dependencies = [
 [[package]]
 name = "axvora-observability"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/runtime?rev=8cfd712da5e0d79f8cf8181f847f48981e66355b#8cfd712da5e0d79f8cf8181f847f48981e66355b"
 dependencies = [
  "axvora-core",
  "axvora-tenancy",
@@ -776,7 +761,6 @@ dependencies = [
 [[package]]
 name = "axvora-query"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/data?rev=d6b178787609688133cc2622e85045fc4fc46873#d6b178787609688133cc2622e85045fc4fc46873"
 dependencies = [
  "axvora-tenancy",
  "jiff 1.1.1",
@@ -789,7 +773,6 @@ dependencies = [
 [[package]]
 name = "axvora-resilience"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/runtime?rev=8cfd712da5e0d79f8cf8181f847f48981e66355b#8cfd712da5e0d79f8cf8181f847f48981e66355b"
 dependencies = [
  "thiserror",
  "tokio",
@@ -798,7 +781,6 @@ dependencies = [
 [[package]]
 name = "axvora-storage"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/storage?rev=69506dcccd995c265746f514152bdd8b1f0e9d20#69506dcccd995c265746f514152bdd8b1f0e9d20"
 dependencies = [
  "async-trait",
  "axvora-integration",
@@ -823,7 +805,6 @@ dependencies = [
 [[package]]
 name = "axvora-tenancy"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/identity?rev=bc8cac066ac6e2ea5967526843300674ef1be7d3#bc8cac066ac6e2ea5967526843300674ef1be7d3"
 dependencies = [
  "serde",
  "serde_json",
@@ -833,7 +814,6 @@ dependencies = [
 [[package]]
 name = "axvora-transfer"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/enterprise?rev=7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b#7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b"
 dependencies = [
  "calamine",
  "csv",
@@ -847,7 +827,6 @@ dependencies = [
 [[package]]
 name = "axvora-workflow"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/enterprise?rev=7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b#7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b"
 dependencies = [
  "jiff 1.1.1",
  "serde",
@@ -1045,9 +1024,9 @@ dependencies = [
 
 [[package]]
 name = "cc"
-version = "1.15.0"
+version = "1.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915"
+checksum = "7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
 dependencies = [
  "find-msvc-tools",
  "jobserver",
@@ -1216,9 +1195,9 @@ dependencies = [
 
 [[package]]
 name = "compression-codecs"
-version = "0.4.49"
+version = "0.4.50"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f938fc0d88fbe2c8d6f0e1ba96ba1165d89ff698e98468cd019d92cff2ecd367"
+checksum = "ea223e3b7f359ac9545b6735b8440b0e870a1ce7ea92febf1a3f488c133d0f39"
 dependencies = [
  "compression-core",
  "flate2",
@@ -1632,6 +1611,16 @@ dependencies = [
  "sec1",
  "subtle",
  "zeroize",
+]
+
+[[package]]
+name = "email-encoding"
+version = "0.4.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3a39e1f97267413d1585683852a5abb1dd99046e53ad175512f193565a1edc2b"
+dependencies = [
+ "base64 0.23.1",
+ "memchr",
 ]
 
 [[package]]
@@ -2666,12 +2655,13 @@ dependencies = [
 
 [[package]]
 name = "js-sys"
-version = "0.3.107"
+version = "0.3.108"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a"
+checksum = "33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849"
 dependencies = [
  "cfg-if",
  "futures-util",
+ "tokio",
  "wasm-bindgen",
 ]
 
@@ -2772,6 +2762,33 @@ name = "lazy_static"
 version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
+
+[[package]]
+name = "lettre"
+version = "0.11.26"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "35263186e88019728d6587ceb8f70b0ce8fd1b9eb53de5b0707fbf9aecff237e"
+dependencies = [
+ "async-trait",
+ "base64 0.23.1",
+ "email-encoding",
+ "email_address",
+ "fastrand",
+ "futures-io",
+ "futures-util",
+ "httpdate",
+ "idna",
+ "mime",
+ "nom",
+ "percent-encoding",
+ "quoted_printable",
+ "rustls",
+ "socket2",
+ "tokio",
+ "tokio-rustls",
+ "url",
+ "webpki-roots",
+]
 
 [[package]]
 name = "libc"
@@ -3172,9 +3189,9 @@ dependencies = [
 
 [[package]]
 name = "pastey"
-version = "0.2.3"
+version = "0.2.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2ee67f1008b1ba2321834326597b8e186293b049a023cdef258527550b9935b4"
+checksum = "7a28d003a040eac4d70a6c40185593e79451f27a6e870dcdfb90b53fa7b2083b"
 
 [[package]]
 name = "pbjson"
@@ -3641,6 +3658,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "quoted_printable"
+version = "0.5.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "478e0585659a122aa407eb7e3c0e1fa51b1d8a870038bd29f0cf4a8551eea972"
+
+[[package]]
 name = "r-efi"
 version = "5.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3914,9 +3937,9 @@ dependencies = [
 
 [[package]]
 name = "rmcp-macros"
-version = "3.12.1"
+version = "3.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "770b1a7541a18229dcd4a79c60ef01b0ac44b6559cc93bb1b379df1eaf6cffa4"
+checksum = "80492819308ea886d698c5a48eef8a717dbf54e8532ee02a81f904ed6cadae64"
 dependencies = [
  "darling",
  "proc-macro2",
@@ -4094,15 +4117,15 @@ dependencies = [
 
 [[package]]
 name = "sanitization"
-version = "2.2.1"
+version = "2.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c1df31a051e54e3a9762c4475dca19f1a2c6cf025cd1861cd1125f82724a6516"
+checksum = "e90a67a249f74230457416605e5fa1066ec76b56a0e5d8c5e777c7ee6e046d63"
 
 [[package]]
 name = "sanitization-secrecy"
-version = "2.2.1"
+version = "2.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f3d47cbd6c33bdef9392809f046efc77ee5a244263c2c7168973a417bab7541f"
+checksum = "248fa016e111b70ca85cc94b566bc88d34e61ebac18f75df1f5de885bf736d92"
 dependencies = [
  "sanitization",
  "serde",
@@ -5346,6 +5369,29 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6"
 
 [[package]]
+name = "utoipa"
+version = "6.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8765fe27aeff71012a3f90fa474cf1df863a7d0dd81ed25de4e63fff2544994f"
+dependencies = [
+ "indexmap 2.15.0",
+ "serde",
+ "serde_json",
+ "utoipa-gen",
+]
+
+[[package]]
+name = "utoipa-gen"
+version = "6.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d935f1c83fdf8b88f09bbe050d0cea78ea4afee6d7b0317403228c1200b2c8ab"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
 name = "uuid"
 version = "1.30.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5428,9 +5474,9 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen"
-version = "0.2.130"
+version = "0.2.131"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c"
+checksum = "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
 dependencies = [
  "cfg-if",
  "rustversion",
@@ -5440,20 +5486,19 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen-futures"
-version = "0.4.80"
+version = "0.4.81"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501"
+checksum = "251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c"
 dependencies = [
  "js-sys",
- "tokio",
  "wasm-bindgen",
 ]
 
 [[package]]
 name = "wasm-bindgen-macro"
-version = "0.2.130"
+version = "0.2.131"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9"
+checksum = "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
 dependencies = [
  "quote",
  "wasm-bindgen-macro-support",
@@ -5461,9 +5506,9 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen-macro-support"
-version = "0.2.130"
+version = "0.2.131"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a"
+checksum = "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
 dependencies = [
  "bumpalo",
  "proc-macro2",
@@ -5474,9 +5519,9 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen-shared"
-version = "0.2.130"
+version = "0.2.131"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e"
+checksum = "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
 dependencies = [
  "unicode-ident",
 ]
@@ -5496,9 +5541,9 @@ dependencies = [
 
 [[package]]
 name = "web-sys"
-version = "0.3.107"
+version = "0.3.108"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88"
+checksum = "9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937"
 dependencies = [
  "js-sys",
  "wasm-bindgen",
@@ -5519,6 +5564,15 @@ name = "webpki-root-certs"
 version = "1.0.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "293198dcebfb821155b5092ab94b5a82ff180eddd7241df3bd6e66a4ffd1a585"
+dependencies = [
+ "rustls-pki-types",
+]
+
+[[package]]
+name = "webpki-roots"
+version = "1.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297"
 dependencies = [
  "rustls-pki-types",
 ]
@@ -6060,3 +6114,11 @@ dependencies = [
  "log",
  "simd-adler32",
 ]
+
+[[patch.unused]]
+name = "axvora-service-catalog"
+version = "0.2.2"
+
+[[patch.unused]]
+name = "axvora-service-catalog"
+version = "0.2.2"

@@ -87,11 +87,11 @@ impl Service for @TYPE@Resource {
         let id = ServiceId::new("@NAME@").unwrap_or_else(|error| panic!("generated service id is valid: {error}"));
         let mut descriptor = ServiceDescriptor::new(id, env!("CARGO_PKG_VERSION"));
         descriptor.routes.extend([
-            RouteContract { method: "GET".to_owned(), path: "/@NAME@".to_owned() },
-            RouteContract { method: "POST".to_owned(), path: "/@NAME@".to_owned() },
-            RouteContract { method: "GET".to_owned(), path: "/@NAME@/{id}".to_owned() },
-            RouteContract { method: "PUT".to_owned(), path: "/@NAME@/{id}".to_owned() },
-            RouteContract { method: "DELETE".to_owned(), path: "/@NAME@/{id}".to_owned() },
+            RouteContract::new("GET", "/@NAME@"),
+            RouteContract::new("POST", "/@NAME@"),
+            RouteContract::new("GET", "/@NAME@/{id}"),
+            RouteContract::new("PUT", "/@NAME@/{id}"),
+            RouteContract::new("DELETE", "/@NAME@/{id}"),
         ]);
         descriptor
     }

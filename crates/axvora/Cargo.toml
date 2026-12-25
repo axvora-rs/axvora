@@ -83,6 +83,7 @@ tenancy = ["dep:axvora-tenancy"]
 security = ["api", "auth", "authz", "tenancy", "axvora-host/security"]
 csrf = ["axvora-host/csrf"]
 session = ["axvora-host/session"]
+openapi = ["axvora-host/openapi"]
 messaging = ["dep:axvora-messaging"]
 messaging-sqlite = ["messaging", "axvora-messaging/sqlite"]
 messaging-postgres = ["messaging", "axvora-messaging/postgres"]
@@ -150,6 +151,7 @@ full = [
   "security",
   "csrf",
   "session",
+  "openapi",
 ]
 
 [lints]

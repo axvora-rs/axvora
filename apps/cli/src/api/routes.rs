@@ -1,7 +1,7 @@
-use std::{collections::BTreeMap, fs, path::Path};
+use std::{collections::BTreeSet, fs, path::Path};
 
 use axvora_core::{ServiceDescriptor, ServiceId};
-use serde_json::{Map, Value, json};
+use serde_json::Value;
 
 use super::super::{
     output::{Signal, human_line, human_status, stdout_line, stdout_text},
@@ -38,76 +38,74 @@ pub(crate) fn openapi(root: &Path, output: Option<&Path>) -> Result<(), String> 
 
 pub(crate) fn sdk(root: &Path, output: &Path) -> Result<(), String> {
     let doc = document(root)?;
-    let names = doc["paths"]
-        .as_object()
-        .ok_or("Missing paths")?
-        .values()
-        .filter(|v| v["post"]["x-axvora-contract"] == "named-resource-v1")
-        .map(|v| v["post"]["tags"][0].as_str().ok_or("Missing service"))
-        .collect::<Result<Vec<_>, _>>()?;
+    let names = named_resource_services(&doc);
     if names.is_empty() {
         return Err("No declared named-resource-v1 services".into());
     }
-    let content = include_str!("resource.ts").replace("@RESOURCES@", &json!(names).to_string());
+    let content =
+        include_str!("resource.ts").replace("@RESOURCES@", &serde_json::json!(names).to_string());
     super::super::file_ops::write_new_file(output, &content).map_err(|e| e.to_string())
 }
 
 fn document(root: &Path) -> Result<Value, String> {
     let services = service_manifests_at(root)?;
-    let mut resources = std::collections::BTreeSet::new();
+    let mut names = BTreeSet::new();
     for (file, service) in &services {
-        if super::contracts::declared_resource(file)?
-            && (service.routes.len() != 5 || !resources.insert(service.id.as_str()))
-        {
-            return Err("Expected exactly five distinct resource routes per service".into());
-        }
-    }
-    let descriptors = services
-        .iter()
-        .map(|(_, service)| service)
-        .collect::<Vec<_>>();
-    let entries = route_entries(&descriptors)?;
-    let mut paths = BTreeMap::<String, Map<String, Value>>::new();
-    for (operation_index, route) in entries.into_iter().enumerate() {
-        let method = route.method.to_ascii_lowercase();
-        let path = route.path.to_owned();
-        let service = route.service.as_str();
-        let operation_id = format!("operation_{:04}", operation_index + 1);
-        let mut operation = json!({
-            "x-axvora-contract":"incomplete",
-            "operationId": operation_id,
-            "tags": [service],
-            "responses": {
-                "default": {"description": "Response contract is not declared in the service manifest."}
+        if super::contracts::declared_resource(file)? {
+            if service.routes.len() != 5 {
+                return Err("Expected exactly five distinct resource routes per service".into());
             }
-        });
-        let resource = resources.contains(service);
-        operation["parameters"] = json!(super::contracts::parameters(&path, resource)?);
-        if resource {
-            super::contracts::describe(&mut operation, &method, &path, service)?;
-        }
-        if paths
-            .entry(path.clone())
-            .or_default()
-            .insert(method.clone(), operation)
-            .is_some()
-        {
-            return Err(format!(
-                "more than one service declares {method} {path}; OpenAPI operation would be ambiguous"
-            ));
+            if !names.insert(service.id.to_string()) {
+                return Err("Expected exactly five distinct resource routes per service".into());
+            }
         }
     }
-    let document = json!({
-        "openapi": "3.1.0",
-        "info": {
-            "title": application_name(root),
-            "version": "0.1.0",
-            "description": "Generated from AXVORA service route contracts. Undeclared operations are marked incomplete."
-        },
-        "paths": paths
-    });
-    Ok(document)
+    let mut descriptors = services.into_iter().map(|(_, d)| d).collect::<Vec<_>>();
+    axvora_host::openapi::apply_named_resource_contracts(&mut descriptors, &names)
+        .map_err(|error| error.to_string())?;
+
+    let title = application_name(root);
+    let version = application_version(root);
+    let doc = axvora_host::openapi::service_contract_document(&title, &version, &descriptors)
+        .map_err(|error| error.to_string())?;
+    let mut value = serde_json::to_value(&doc).map_err(|error| error.to_string())?;
+    // Manifest export describes declared service contracts only (no host health routes).
+    if let Some(obj) = value.as_object_mut() {
+        obj.insert(
+            "info".to_owned(),
+            serde_json::json!({
+                "title": title,
+                "version": version,
+                "description": "Generated from AXVORA service route contracts using Utoipa. Operations without declared request/response contracts are marked incomplete. No host runtime health routes are included."
+            }),
+        );
+    }
+    Ok(value)
 }
+
+fn named_resource_services(doc: &Value) -> Vec<String> {
+    let mut names = BTreeSet::new();
+    if let Some(paths) = doc.get("paths").and_then(Value::as_object) {
+        for item in paths.values() {
+            if let Some(obj) = item.as_object() {
+                for op in obj.values() {
+                    if op.get("x-axvora-contract").and_then(Value::as_str)
+                        == Some("named-resource-v1")
+                        && let Some(tag) = op
+                            .get("tags")
+                            .and_then(Value::as_array)
+                            .and_then(|a| a.first())
+                            .and_then(Value::as_str)
+                    {
+                        names.insert(tag.to_owned());
+                    }
+                }
+            }
+        }
+    }
+    names.into_iter().collect()
+}
+
 fn write_document(document: &Value, output: Option<&Path>) -> Result<(), String> {
     let content = serde_json::to_string_pretty(document)
         .map_err(|error| format!("failed to render OpenAPI document: {error}"))?;
@@ -170,14 +168,54 @@ pub(super) fn route_entries<'a>(
 }
 
 fn application_name(root: &Path) -> String {
-    let config = fs::read_to_string(root.join("axvora.toml"))
-        .ok()
-        .and_then(|source| toml::from_str::<toml::Value>(&source).ok());
-    config
+    read_toml(root.join("axvora.toml"))
         .as_ref()
         .and_then(|config| config.get("application"))
         .and_then(|application| application.get("name"))
         .and_then(toml::Value::as_str)
+        .filter(|name| !name.trim().is_empty())
         .unwrap_or("AXVORA API")
         .to_owned()
+}
+
+fn application_version(root: &Path) -> String {
+    // Prefer explicit application version, then Cargo package/workspace version.
+    if let Some(version) = read_toml(root.join("axvora.toml"))
+        .as_ref()
+        .and_then(|config| config.get("application"))
+        .and_then(|application| application.get("version"))
+        .and_then(toml::Value::as_str)
+        .filter(|v| !v.trim().is_empty())
+    {
+        return version.to_owned();
+    }
+    if let Some(version) = read_toml(root.join("Cargo.toml"))
+        .as_ref()
+        .and_then(cargo_package_version)
+    {
+        return version;
+    }
+    env!("CARGO_PKG_VERSION").to_owned()
+}
+
+fn read_toml(path: std::path::PathBuf) -> Option<toml::Value> {
+    fs::read_to_string(path)
+        .ok()
+        .and_then(|source| toml::from_str::<toml::Value>(&source).ok())
+}
+
+fn cargo_package_version(value: &toml::Value) -> Option<String> {
+    if let Some(version) = value
+        .get("package")
+        .and_then(|p| p.get("version"))
+        .and_then(toml::Value::as_str)
+    {
+        return Some(version.to_owned());
+    }
+    value
+        .get("workspace")
+        .and_then(|w| w.get("package"))
+        .and_then(|p| p.get("version"))
+        .and_then(toml::Value::as_str)
+        .map(ToOwned::to_owned)
 }

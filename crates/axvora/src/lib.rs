@@ -15,6 +15,8 @@ pub use axvora_core::{
     ServiceDescriptor, ServiceId,
 };
 pub use axvora_db as database;
+#[cfg(feature = "openapi")]
+pub use axvora_host::OpenApiDocument;
 pub use axvora_host::{
     ApplicationConfig, Axvora, AxvoraBuilder, ConfigurationError, HostError, HttpService,
     RunningAxvora, ServiceEndpointSettings, ServiceSettings,
