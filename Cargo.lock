@@ -474,7 +474,7 @@ dependencies = [
 [[package]]
 name = "axvora-api"
 version = "0.2.3"
-source = "git+https://github.com/axvora-rs/runtime?rev=d8844d3da4c75fe6e7d868eb0461164b95f3ce3f#d8844d3da4c75fe6e7d868eb0461164b95f3ce3f"
+source = "git+https://github.com/axvora-rs/runtime?rev=6721b46c719fc22458a6b0d3bae96233fa12b455#6721b46c719fc22458a6b0d3bae96233fa12b455"
 dependencies = [
  "axum",
  "bytes",
@@ -578,7 +578,7 @@ dependencies = [
 [[package]]
 name = "axvora-communication"
 version = "0.2.3"
-source = "git+https://github.com/axvora-rs/runtime?rev=d8844d3da4c75fe6e7d868eb0461164b95f3ce3f#d8844d3da4c75fe6e7d868eb0461164b95f3ce3f"
+source = "git+https://github.com/axvora-rs/runtime?rev=6721b46c719fc22458a6b0d3bae96233fa12b455#6721b46c719fc22458a6b0d3bae96233fa12b455"
 dependencies = [
  "async-trait",
  "axvora-core",
@@ -657,10 +657,11 @@ dependencies = [
 [[package]]
 name = "axvora-host"
 version = "0.2.3"
-source = "git+https://github.com/axvora-rs/runtime?rev=d8844d3da4c75fe6e7d868eb0461164b95f3ce3f#d8844d3da4c75fe6e7d868eb0461164b95f3ce3f"
+source = "git+https://github.com/axvora-rs/runtime?rev=6721b46c719fc22458a6b0d3bae96233fa12b455#6721b46c719fc22458a6b0d3bae96233fa12b455"
 dependencies = [
  "axum",
  "axvora-api",
+ "axvora-auth",
  "axvora-authz",
  "axvora-communication",
  "axvora-core",
@@ -761,7 +762,7 @@ dependencies = [
 [[package]]
 name = "axvora-observability"
 version = "0.2.3"
-source = "git+https://github.com/axvora-rs/runtime?rev=d8844d3da4c75fe6e7d868eb0461164b95f3ce3f#d8844d3da4c75fe6e7d868eb0461164b95f3ce3f"
+source = "git+https://github.com/axvora-rs/runtime?rev=6721b46c719fc22458a6b0d3bae96233fa12b455#6721b46c719fc22458a6b0d3bae96233fa12b455"
 dependencies = [
  "axvora-core",
  "axvora-tenancy",
@@ -792,7 +793,7 @@ dependencies = [
 [[package]]
 name = "axvora-resilience"
 version = "0.2.3"
-source = "git+https://github.com/axvora-rs/runtime?rev=d8844d3da4c75fe6e7d868eb0461164b95f3ce3f#d8844d3da4c75fe6e7d868eb0461164b95f3ce3f"
+source = "git+https://github.com/axvora-rs/runtime?rev=6721b46c719fc22458a6b0d3bae96233fa12b455#6721b46c719fc22458a6b0d3bae96233fa12b455"
 dependencies = [
  "thiserror",
  "tokio",
