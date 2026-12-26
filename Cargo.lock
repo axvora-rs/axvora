@@ -383,7 +383,7 @@ dependencies = [
 
 [[package]]
 name = "axvora"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "axum",
  "axvora-ai",
@@ -444,8 +444,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-ai"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/ai?rev=459a9e5b7f5d812dc3193ffdc2b4a08fec91d818#459a9e5b7f5d812dc3193ffdc2b4a08fec91d818"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/ai?rev=b0827b139c5849556917d85a4d373cb308a98cbb#b0827b139c5849556917d85a4d373cb308a98cbb"
 dependencies = [
  "a2a-client-lf",
  "a2a-lf",
@@ -473,8 +473,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-api"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/runtime?rev=452e95d992fc4e255df9ce5261dedd777ffa45b5#452e95d992fc4e255df9ce5261dedd777ffa45b5"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/runtime?rev=d8844d3da4c75fe6e7d868eb0461164b95f3ce3f#d8844d3da4c75fe6e7d868eb0461164b95f3ce3f"
 dependencies = [
  "axum",
  "bytes",
@@ -488,8 +488,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-audit"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/enterprise?rev=7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b#7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/enterprise?rev=d8b3e753f54b15de7f088630cf8ee0a2d0c4b273#d8b3e753f54b15de7f088630cf8ee0a2d0c4b273"
 dependencies = [
  "async-trait",
  "axvora-tenancy",
@@ -503,8 +503,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-auth"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/identity?rev=bc8cac066ac6e2ea5967526843300674ef1be7d3#bc8cac066ac6e2ea5967526843300674ef1be7d3"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/identity?rev=8f1be448eaaee9d76d6d4934eb87336d78a5c371#8f1be448eaaee9d76d6d4934eb87336d78a5c371"
 dependencies = [
  "async-trait",
  "aws-lc-rs",
@@ -523,8 +523,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-authz"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/identity?rev=bc8cac066ac6e2ea5967526843300674ef1be7d3#bc8cac066ac6e2ea5967526843300674ef1be7d3"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/identity?rev=8f1be448eaaee9d76d6d4934eb87336d78a5c371#8f1be448eaaee9d76d6d4934eb87336d78a5c371"
 dependencies = [
  "serde",
  "serde_json",
@@ -534,8 +534,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-calendar"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/enterprise?rev=7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b#7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/enterprise?rev=d8b3e753f54b15de7f088630cf8ee0a2d0c4b273#d8b3e753f54b15de7f088630cf8ee0a2d0c4b273"
 dependencies = [
  "jiff 1.1.1",
  "serde",
@@ -544,7 +544,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-check"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "clap",
  "regex",
@@ -554,7 +554,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-cli"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "axvora-core",
  "axvora-crypto",
@@ -577,8 +577,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-communication"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/runtime?rev=452e95d992fc4e255df9ce5261dedd777ffa45b5#452e95d992fc4e255df9ce5261dedd777ffa45b5"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/runtime?rev=d8844d3da4c75fe6e7d868eb0461164b95f3ce3f#d8844d3da4c75fe6e7d868eb0461164b95f3ce3f"
 dependencies = [
  "async-trait",
  "axvora-core",
@@ -591,8 +591,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-core"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/foundation?rev=547cdd27f482fc5d10668428c922d99d3314cccb#547cdd27f482fc5d10668428c922d99d3314cccb"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/foundation?rev=ce77faeb7d166c6c61a2267188c523a2fbb07d35#ce77faeb7d166c6c61a2267188c523a2fbb07d35"
 dependencies = [
  "async-trait",
  "serde",
@@ -602,8 +602,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-crypto"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/crypto?rev=9f189c6d01b8401fdacfe5ef30057bbb2427ca6e#9f189c6d01b8401fdacfe5ef30057bbb2427ca6e"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/crypto?rev=0d8a2e85448a2a8bbe447af6b10b03c9b4be44e7#0d8a2e85448a2a8bbe447af6b10b03c9b4be44e7"
 dependencies = [
  "age-core",
  "axvora-age",
@@ -624,8 +624,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-db"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/data?rev=d6b178787609688133cc2622e85045fc4fc46873#d6b178787609688133cc2622e85045fc4fc46873"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/data?rev=85e484a7372ee657c81174504dd73da779fd80cb#85e484a7372ee657c81174504dd73da779fd80cb"
 dependencies = [
  "async-trait",
  "serde",
@@ -636,8 +636,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-documents"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/enterprise?rev=7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b#7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/enterprise?rev=d8b3e753f54b15de7f088630cf8ee0a2d0c4b273#d8b3e753f54b15de7f088630cf8ee0a2d0c4b273"
 dependencies = [
  "serde",
  "serde_json",
@@ -646,8 +646,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-flags"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/enterprise?rev=7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b#7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/enterprise?rev=d8b3e753f54b15de7f088630cf8ee0a2d0c4b273#d8b3e753f54b15de7f088630cf8ee0a2d0c4b273"
 dependencies = [
  "serde",
  "sha2 0.10.9",
@@ -656,12 +656,11 @@ dependencies = [
 
 [[package]]
 name = "axvora-host"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/runtime?rev=452e95d992fc4e255df9ce5261dedd777ffa45b5#452e95d992fc4e255df9ce5261dedd777ffa45b5"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/runtime?rev=d8844d3da4c75fe6e7d868eb0461164b95f3ce3f#d8844d3da4c75fe6e7d868eb0461164b95f3ce3f"
 dependencies = [
  "axum",
  "axvora-api",
- "axvora-auth",
  "axvora-authz",
  "axvora-communication",
  "axvora-core",
@@ -684,8 +683,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-i18n"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/enterprise?rev=7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b#7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/enterprise?rev=d8b3e753f54b15de7f088630cf8ee0a2d0c4b273#d8b3e753f54b15de7f088630cf8ee0a2d0c4b273"
 dependencies = [
  "jiff 1.1.1",
  "serde",
@@ -694,8 +693,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-integration"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/storage?rev=69506dcccd995c265746f514152bdd8b1f0e9d20#69506dcccd995c265746f514152bdd8b1f0e9d20"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/storage?rev=019898f2d850132b4ad1006c36397e59077a48b3#019898f2d850132b4ad1006c36397e59077a48b3"
 dependencies = [
  "async-trait",
  "hmac 0.12.1",
@@ -709,8 +708,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-jobs"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/messaging?rev=6cfd32c1dc5249d7070d6cb58fe1cffc0ec02044#6cfd32c1dc5249d7070d6cb58fe1cffc0ec02044"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/messaging?rev=b47ac65042780d6d9b251670f8e63e448229cded#b47ac65042780d6d9b251670f8e63e448229cded"
 dependencies = [
  "async-trait",
  "axvora-tenancy",
@@ -729,8 +728,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-messaging"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/messaging?rev=6cfd32c1dc5249d7070d6cb58fe1cffc0ec02044#6cfd32c1dc5249d7070d6cb58fe1cffc0ec02044"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/messaging?rev=b47ac65042780d6d9b251670f8e63e448229cded#b47ac65042780d6d9b251670f8e63e448229cded"
 dependencies = [
  "async-trait",
  "axvora-tenancy",
@@ -747,11 +746,12 @@ dependencies = [
 
 [[package]]
 name = "axvora-notifications"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/enterprise?rev=7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b#7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/enterprise?rev=d8b3e753f54b15de7f088630cf8ee0a2d0c4b273#d8b3e753f54b15de7f088630cf8ee0a2d0c4b273"
 dependencies = [
  "async-trait",
  "jiff 1.1.1",
+ "lettre",
  "serde",
  "thiserror",
  "tokio",
@@ -760,8 +760,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-observability"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/runtime?rev=452e95d992fc4e255df9ce5261dedd777ffa45b5#452e95d992fc4e255df9ce5261dedd777ffa45b5"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/runtime?rev=d8844d3da4c75fe6e7d868eb0461164b95f3ce3f#d8844d3da4c75fe6e7d868eb0461164b95f3ce3f"
 dependencies = [
  "axvora-core",
  "axvora-tenancy",
@@ -778,8 +778,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-query"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/data?rev=d6b178787609688133cc2622e85045fc4fc46873#d6b178787609688133cc2622e85045fc4fc46873"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/data?rev=85e484a7372ee657c81174504dd73da779fd80cb#85e484a7372ee657c81174504dd73da779fd80cb"
 dependencies = [
  "axvora-tenancy",
  "jiff 1.1.1",
@@ -791,8 +791,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-resilience"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/runtime?rev=452e95d992fc4e255df9ce5261dedd777ffa45b5#452e95d992fc4e255df9ce5261dedd777ffa45b5"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/runtime?rev=d8844d3da4c75fe6e7d868eb0461164b95f3ce3f#d8844d3da4c75fe6e7d868eb0461164b95f3ce3f"
 dependencies = [
  "thiserror",
  "tokio",
@@ -800,8 +800,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-storage"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/storage?rev=69506dcccd995c265746f514152bdd8b1f0e9d20#69506dcccd995c265746f514152bdd8b1f0e9d20"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/storage?rev=019898f2d850132b4ad1006c36397e59077a48b3#019898f2d850132b4ad1006c36397e59077a48b3"
 dependencies = [
  "async-trait",
  "axvora-integration",
@@ -825,8 +825,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-tenancy"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/identity?rev=bc8cac066ac6e2ea5967526843300674ef1be7d3#bc8cac066ac6e2ea5967526843300674ef1be7d3"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/identity?rev=8f1be448eaaee9d76d6d4934eb87336d78a5c371#8f1be448eaaee9d76d6d4934eb87336d78a5c371"
 dependencies = [
  "serde",
  "serde_json",
@@ -835,8 +835,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-transfer"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/enterprise?rev=7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b#7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/enterprise?rev=d8b3e753f54b15de7f088630cf8ee0a2d0c4b273#d8b3e753f54b15de7f088630cf8ee0a2d0c4b273"
 dependencies = [
  "calamine",
  "csv",
@@ -849,8 +849,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-workflow"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/enterprise?rev=7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b#7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/enterprise?rev=d8b3e753f54b15de7f088630cf8ee0a2d0c4b273#d8b3e753f54b15de7f088630cf8ee0a2d0c4b273"
 dependencies = [
  "jiff 1.1.1",
  "serde",
@@ -1635,6 +1635,16 @@ dependencies = [
  "sec1",
  "subtle",
  "zeroize",
+]
+
+[[package]]
+name = "email-encoding"
+version = "0.4.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3a39e1f97267413d1585683852a5abb1dd99046e53ad175512f193565a1edc2b"
+dependencies = [
+ "base64 0.23.1",
+ "memchr",
 ]
 
 [[package]]
@@ -2778,6 +2788,33 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
+name = "lettre"
+version = "0.11.26"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "35263186e88019728d6587ceb8f70b0ce8fd1b9eb53de5b0707fbf9aecff237e"
+dependencies = [
+ "async-trait",
+ "base64 0.23.1",
+ "email-encoding",
+ "email_address",
+ "fastrand",
+ "futures-io",
+ "futures-util",
+ "httpdate",
+ "idna",
+ "mime",
+ "nom",
+ "percent-encoding",
+ "quoted_printable",
+ "rustls",
+ "socket2",
+ "tokio",
+ "tokio-rustls",
+ "url",
+ "webpki-roots",
+]
+
+[[package]]
 name = "libc"
 version = "0.2.192"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3643,6 +3680,12 @@ checksum = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
 dependencies = [
  "proc-macro2",
 ]
+
+[[package]]
+name = "quoted_printable"
+version = "0.5.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "478e0585659a122aa407eb7e3c0e1fa51b1d8a870038bd29f0cf4a8551eea972"
 
 [[package]]
 name = "r-efi"
@@ -5545,6 +5588,15 @@ name = "webpki-root-certs"
 version = "1.0.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "293198dcebfb821155b5092ab94b5a82ff180eddd7241df3bd6e66a4ffd1a585"
+dependencies = [
+ "rustls-pki-types",
+]
+
+[[package]]
+name = "webpki-roots"
+version = "1.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297"
 dependencies = [
  "rustls-pki-types",
 ]
