@@ -15,11 +15,21 @@ pub(super) fn local_framework_root() -> Result<PathBuf, String> {
 
 /// Best-effort local workspace root for source checkouts. Returns None when the
 /// CLI was installed from a registry/tarball and the compile-time path is unavailable.
-pub(super) fn local_framework_root_optional() -> Option<PathBuf> {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2)?;
-    let root = root.canonicalize().ok()?;
+pub(super) fn local_framework_root_optional() -> Result<Option<PathBuf>, String> {
+    let Some(root) = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2) else {
+        return Ok(None);
+    };
+    let root = match root.canonicalize() {
+        Ok(root) => root,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(error) => return Err(format!("failed to resolve AXVORA workspace: {error}")),
+    };
     let facade = root.join("crates/axvora/Cargo.toml");
-    if facade.is_file() { Some(root) } else { None }
+    if facade.is_file() {
+        Ok(Some(root))
+    } else {
+        Ok(None)
+    }
 }
 
 pub(super) fn framework_version() -> &'static str {
@@ -117,7 +127,10 @@ pub(super) fn new_project(
             (edition, license, rust_version, dependencies, note)
         }
     };
-    let patch_config = framework_root.and_then(local_patch_config);
+    let patch_config = match framework_root {
+        Some(framework_root) => local_patch_config(framework_root)?,
+        None => None,
+    };
     let destination = parent.join(name);
     match fs::symlink_metadata(&destination) {
         Ok(_) => {
@@ -229,29 +242,52 @@ pub(super) fn new_project(
 /// `.cargo/config.toml`; copy it into the generated project with absolute
 /// paths so the project builds outside the coordinator root. Returns `None`
 /// when no coordinator patch table is available (registry-style checkout).
-fn local_patch_config(framework_root: &Path) -> Option<String> {
-    let coordinator = framework_root.parent()?;
-    let source = fs::read_to_string(coordinator.join(".cargo/config.toml")).ok()?;
-    let document: toml::Value = toml::from_str(&source).ok()?;
-    let patch = document.get("patch")?.as_table()?;
+fn local_patch_config(framework_root: &Path) -> Result<Option<String>, String> {
+    let Some(coordinator) = framework_root.parent() else {
+        return Ok(None);
+    };
+    let path = coordinator.join(".cargo/config.toml");
+    let source = match fs::read_to_string(&path) {
+        Ok(source) => source,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(error) => return Err(format!("{}: {error}", path.display())),
+    };
+    let document: toml::Value = toml::from_str(&source)
+        .map_err(|error| format!("{}: invalid Cargo config TOML: {error}", path.display()))?;
+    let Some(patch) = document.get("patch") else {
+        return Ok(None);
+    };
+    let patch = patch
+        .as_table()
+        .ok_or_else(|| format!("{}: Cargo config `patch` must be a table", path.display()))?;
     let mut rendered = String::from(
         "# Local development only: this project path-depends on an AXVORA\n# checkout, so its peer crates are patched to the local sources instead\n# of public git revisions. Regenerate with `axvora new`.\n",
     );
     for (source_url, entries) in patch {
-        let entries = entries.as_table()?;
+        let entries = entries
+            .as_table()
+            .ok_or_else(|| format!("{}: patch source entries must be tables", path.display()))?;
         rendered.push_str(&format!("\n[patch.{source_url:?}]\n"));
         for (name, specification) in entries {
             let mut specification = specification.clone();
-            let path = specification.get("path")?.as_str()?;
-            let absolute = coordinator.join(path);
-            specification.as_table_mut()?.insert(
+            let dependency = specification
+                .as_table_mut()
+                .ok_or_else(|| format!("{}: patch for `{name}` must be a table", path.display()))?;
+            let relative = dependency
+                .get("path")
+                .and_then(toml::Value::as_str)
+                .ok_or_else(|| {
+                    format!("{}: patch for `{name}` must declare a path", path.display())
+                })?;
+            let absolute = coordinator.join(relative);
+            dependency.insert(
                 "path".into(),
                 toml::Value::String(absolute.to_string_lossy().into()),
             );
             rendered.push_str(&format!("{name} = {specification}\n"));
         }
     }
-    Some(rendered)
+    Ok(Some(rendered))
 }
 
 fn validate_project_name(name: &str) -> Result<(), String> {
@@ -308,7 +344,7 @@ fn service_struct_name(name: &str) -> String {
 mod tests {
     use std::{fs, path::Path};
 
-    use super::{new_project, registry_dependency};
+    use super::{local_patch_config, new_project, registry_dependency};
 
     fn framework_root() -> &'static Path {
         Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -365,6 +401,8 @@ mod tests {
         );
     }
 
+    #[cfg(unix)]
+    #[cfg(unix)]
     #[test]
     fn path_project_patches_peers_to_the_local_checkout() {
         // Build a synthetic coordinator so this assertion holds in isolated CI
@@ -379,16 +417,8 @@ mod tests {
         )
         .unwrap_or_else(|error| panic!("{error}"));
         let framework = coordinator.path().join("axvora");
-        #[cfg(unix)]
-        {
-            std::os::unix::fs::symlink(framework_root(), &framework)
-                .unwrap_or_else(|error| panic!("link framework into coordinator: {error}"));
-        }
-        #[cfg(not(unix))]
-        {
-            let _ = framework;
-            return;
-        }
+        std::os::unix::fs::symlink(framework_root(), &framework)
+            .unwrap_or_else(|error| panic!("link framework into coordinator: {error}"));
 
         let parent = tempfile::tempdir().unwrap_or_else(|error| panic!("{error}"));
         let project = new_project(parent.path(), Some(&framework), "patched-api", false, None)
@@ -409,6 +439,31 @@ mod tests {
             !config.contains("path = \"axvora/") && !config.contains("path = \"foundation/"),
             "patch paths must not stay relative: {config}"
         );
+    }
+
+    #[test]
+    fn local_patch_config_distinguishes_absence_from_invalid_content() {
+        let coordinator = tempfile::tempdir().unwrap_or_else(|error| panic!("{error}"));
+        let framework = coordinator.path().join("axvora");
+        fs::create_dir(&framework).unwrap_or_else(|error| panic!("{error}"));
+        assert!(local_patch_config(&framework).is_ok_and(|config| config.is_none()));
+
+        fs::create_dir_all(coordinator.path().join(".cargo"))
+            .unwrap_or_else(|error| panic!("{error}"));
+        fs::write(coordinator.path().join(".cargo/config.toml"), "[patch\n")
+            .unwrap_or_else(|error| panic!("{error}"));
+        assert!(local_patch_config(&framework).is_err());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn local_patch_config_reports_unexpected_filesystem_errors() {
+        let coordinator = tempfile::tempdir().unwrap_or_else(|error| panic!("{error}"));
+        let framework = coordinator.path().join("axvora");
+        fs::create_dir(&framework).unwrap_or_else(|error| panic!("{error}"));
+        fs::create_dir_all(coordinator.path().join(".cargo/config.toml"))
+            .unwrap_or_else(|error| panic!("{error}"));
+        assert!(local_patch_config(&framework).is_err());
     }
 
     #[test]

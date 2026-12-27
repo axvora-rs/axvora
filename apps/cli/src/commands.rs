@@ -2,6 +2,8 @@ use std::{collections::BTreeSet, path::Path};
 
 use axvora_host::validate_service_graph;
 
+use crate::composition::{ProjectInspection, recover};
+
 #[cfg(feature = "ai-config")]
 use super::cli::AiCommand;
 #[cfg(feature = "crypto-config")]
@@ -12,7 +14,10 @@ use super::service::{
 };
 use super::{
     add,
-    cli::{ApiCommand, Cli, Command, ConfigCommand, GraphFormat, ResourceCommand, ServiceCommand},
+    cli::{
+        ApiCommand, Cli, Command, ConfigCommand, GraphFormat, ModuleCommand, RemoveCommand,
+        ResourceCommand, ServiceCommand,
+    },
     config::load_application_config_for_profile,
     database, extract,
     output::{Signal, human_line, human_status, stdout_line, stdout_text},
@@ -37,7 +42,7 @@ pub(super) async fn execute(cli: Cli) -> Result<(), String> {
             sqlite,
             runtime_path,
         } => {
-            let framework_root = project::local_framework_root_optional();
+            let framework_root = project::local_framework_root_optional()?;
             let path = project::new_project(
                 &directory,
                 framework_root.as_deref(),
@@ -84,6 +89,39 @@ pub(super) async fn execute(cli: Cli) -> Result<(), String> {
             Ok(())
         }
         Command::Add { command } => add::execute(command),
+        Command::Remove { command } => match command {
+            RemoveCommand::Database {
+                name,
+                file,
+                manifest,
+            } => {
+                let message = add::remove_database(&file, &manifest, &name)?;
+                human_status(Signal::Info, &message);
+                Ok(())
+            }
+            RemoveCommand::DatabaseProvider {
+                provider,
+                file,
+                manifest,
+            } => {
+                let message = add::remove_database_provider(&file, &manifest, &provider)?;
+                human_status(Signal::Info, &message);
+                Ok(())
+            }
+        },
+        Command::Recover { manifest } => {
+            let inspection = ProjectInspection::inspect(&manifest)?;
+            let message = recover(&inspection.application.root)?;
+            human_status(Signal::Info, &message);
+            Ok(())
+        }
+        Command::Module { command } => match command {
+            ModuleCommand::Validate { file } => {
+                let message = crate::module_manifest::validate_file(&file)?;
+                human_status(Signal::Success, &message);
+                Ok(())
+            }
+        },
         Command::Api { command } => match command {
             ApiCommand::Routes { json } => super::api::routes(Path::new("."), json),
             ApiCommand::Openapi { output } => {

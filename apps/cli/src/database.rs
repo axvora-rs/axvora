@@ -60,11 +60,10 @@ fn execute_list(file: PathBuf) -> Result<(), String> {
         human_line("No databases configured");
     }
     for database in config.databases {
-        human_line(&format!(
-            "  {}  {}",
-            database.id,
-            database.provider_id().unwrap_or("unknown")
-        ));
+        let provider = database
+            .provider_id()
+            .map_err(|error| format!("database `{}`: {error}", database.id))?;
+        human_line(&format!("  {}  {}", database.id, provider));
     }
     Ok(())
 }
@@ -308,8 +307,11 @@ fn require_development(file: &std::path::Path, environment: &str) -> Result<(), 
 }
 
 #[cfg(any(feature = "sqlite", feature = "postgres", feature = "mysql"))]
-fn inspection_config(mut database: DatabaseConfig) -> DatabaseConfig {
-    if database.provider_id().ok() == Some("sqlite") && !database.url.contains(":memory:") {
+fn inspection_config(mut database: DatabaseConfig) -> Result<DatabaseConfig, String> {
+    let provider = database
+        .provider_id()
+        .map_err(|error| format!("database `{}`: {error}", database.id))?;
+    if provider == "sqlite" && !database.url.contains(":memory:") {
         let (base, query) = database.url.split_once('?').unwrap_or((&database.url, ""));
         let mut params = query
             .split('&')
@@ -320,5 +322,5 @@ fn inspection_config(mut database: DatabaseConfig) -> DatabaseConfig {
             database.url = format!("{base}?{}", params.join("&"));
         }
     }
-    database
+    Ok(database)
 }

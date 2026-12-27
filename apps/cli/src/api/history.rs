@@ -27,13 +27,16 @@ pub(crate) struct RequestRecord {
 
 pub(crate) fn history_path(root: &Path) -> Result<PathBuf, String> {
     let directory = root.join(".axvora");
-    let mut builder = fs::DirBuilder::new();
     #[cfg(unix)]
-    {
+    let create = {
         use std::os::unix::fs::DirBuilderExt;
+        let mut builder = fs::DirBuilder::new();
         builder.mode(0o700);
-    }
-    if let Err(error) = builder.create(&directory)
+        builder.create(&directory)
+    };
+    #[cfg(not(unix))]
+    let create = fs::create_dir(&directory);
+    if let Err(error) = create
         && error.kind() != std::io::ErrorKind::AlreadyExists
     {
         return Err(format!("{}: {error}", directory.display()));

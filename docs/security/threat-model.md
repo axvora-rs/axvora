@@ -1,7 +1,7 @@
 # AXVORA facade threat model
 
 **Component:** `axvora` (composition facade and CLI)
-**Parent model:** [../../../THREAT_MODEL.md](../../../THREAT_MODEL.md)
+**Related guidance:** [AXVORA security documentation](index.md)
 
 ## Assets
 

@@ -13,6 +13,9 @@ Commands:
   test      Run workspace tests with bounded Cargo output
   build     Build the selected application binary
   add       Add a capability to the current AXVORA application
+  remove    Remove one configured application capability
+  recover   Recover an interrupted local composition transaction
+  module    Validate AXVORA module metadata without loading code or artifacts
   config    Validate the application configuration file
   ai        Inspect optional AI configuration without activating providers
   crypto    Inspect cryptographic policy and inventory without performing crypto operations
@@ -91,9 +94,10 @@ Add a capability to the current AXVORA application
 Usage: axvora add <COMMAND>
 
 Commands:
-  auth      Configure authentication and authorization for the application
-  database  Configure a database and enable its facade feature
-  help      Print this message or the help of the given subcommand(s)
+  auth           Configure authentication and authorization for the application
+  database       Configure a database and enable its facade feature
+  observability  Configure structured logging through AXVORA Observability
+  help           Print this message or the help of the given subcommand(s)
 
 Options:
   -h, --help  Print help
@@ -104,11 +108,12 @@ Configure authentication and authorization for the application
 Usage: axvora add auth [OPTIONS]
 
 Options:
-      --jwt                  Also enable JWT bearer verification (`auth-jwt`)
-      --oidc                 Also enable OIDC discovery and JWKS fetching (`auth-oidc-http`)
-      --session              Also enable cookie sessions (`session`)
-      --csrf                 Also enable double-submit CSRF protection (`csrf`)
+      --jwt                  Reserved: JWT wiring is not implemented by this command
+      --oidc                 Reserved: OIDC wiring is not implemented by this command
+      --session              Reserved: cookie-session wiring is not implemented by this command
+      --csrf                 Reserved: CSRF wiring is not implemented by this command
       --remove               Remove the generated wiring and managed facade features instead
+      --allow-public-routes  Confirm that routes currently denied by generated auth may become public
       --file <FILE>          [default: axvora.toml]
       --manifest <MANIFEST>  [default: Cargo.toml]
   -h, --help                 Print help
@@ -123,9 +128,90 @@ Options:
       --provider <PROVIDER>  Database provider: sqlite, postgres, or mysql
       --url <URL>            Database URL or ${ENV_VAR} reference
       --service <SERVICE>    Attach the database to this service (defaults to the only enabled service)
+      --adopt-existing       Explicitly adopt a matching pre-existing database configuration
+      --dry-run              Print a validated composition plan without changing files
       --file <FILE>          [default: axvora.toml]
       --manifest <MANIFEST>  [default: Cargo.toml]
   -h, --help                 Print help
+
+=== axvora add observability ===
+Configure structured logging through AXVORA Observability
+
+Usage: axvora add observability [OPTIONS]
+
+Options:
+      --remove               Remove the generated logging initialization and features owned by AXVORA
+      --manifest <MANIFEST>  [default: Cargo.toml]
+  -h, --help                 Print help
+
+=== axvora remove ===
+Remove one configured application capability
+
+Usage: axvora remove <COMMAND>
+
+Commands:
+  database           Remove a database configuration and service references without deleting data
+  database-provider  Remove an AXVORA-owned provider integration after its instances are removed
+  help               Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+=== axvora remove database ===
+Remove a database configuration and service references without deleting data
+
+Usage: axvora remove database [OPTIONS] <NAME>
+
+Arguments:
+  <NAME>
+
+Options:
+      --file <FILE>          [default: axvora.toml]
+      --manifest <MANIFEST>  [default: Cargo.toml]
+  -h, --help                 Print help
+
+=== axvora remove database-provider ===
+Remove an AXVORA-owned provider integration after its instances are removed
+
+Usage: axvora remove database-provider [OPTIONS] <PROVIDER>
+
+Arguments:
+  <PROVIDER>
+
+Options:
+      --file <FILE>          [default: axvora.toml]
+      --manifest <MANIFEST>  [default: Cargo.toml]
+  -h, --help                 Print help
+
+=== axvora recover ===
+Recover an interrupted local composition transaction
+
+Usage: axvora recover [OPTIONS]
+
+Options:
+      --manifest <MANIFEST>  [default: Cargo.toml]
+  -h, --help                 Print help
+
+=== axvora module ===
+Validate AXVORA module metadata without loading code or artifacts
+
+Usage: axvora module <COMMAND>
+
+Commands:
+  validate  Validate a strict versioned embedded-module metadata file
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+=== axvora module validate ===
+Validate a strict versioned embedded-module metadata file
+
+Usage: axvora module validate [OPTIONS]
+
+Options:
+      --file <FILE>  [default: axvora-module.toml]
+  -h, --help         Print help
 
 === axvora config ===
 Validate the application configuration file

@@ -78,7 +78,9 @@ fn workbench_sqlite_acceptance() {
         .parent()
         .unwrap_or_else(|| panic!("ecosystem root missing"));
     let target_dir = axvora_root.join("target");
-    let runtime_path = ecosystem_root.join("runtime");
+    let runtime_path = std::env::var_os("AXVORA_RUNTIME_PATH")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| ecosystem_root.join("runtime"));
     let cli = std::env::var_os("AXVORA_CLI")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(env!("CARGO_BIN_EXE_axvora")));

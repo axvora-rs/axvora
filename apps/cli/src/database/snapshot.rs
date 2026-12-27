@@ -17,8 +17,12 @@ pub(super) async fn execute(
     }
     let config = load_application_config(&file)?;
     require_development(&file, &config.environment)?;
-    let database = inspection_config(find_database(config.databases, &name)?);
-    if database.provider_id().ok() != Some("sqlite") {
+    let database = inspection_config(find_database(config.databases, &name)?)?;
+    if database
+        .provider_id()
+        .map_err(|error| format!("database `{}`: {error}", database.id))?
+        != "sqlite"
+    {
         return Err("Snapshot export requires SQLite".into());
     }
     let engine = provider_registry()?

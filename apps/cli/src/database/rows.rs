@@ -56,7 +56,7 @@ pub(super) async fn execute(
             })
             .transpose()?;
         let config = load_application_config(&file)?;
-        let database = super::inspection_config(find_database(config.databases, &name)?);
+        let database = super::inspection_config(find_database(config.databases, &name)?)?;
         let registry = provider_registry()?;
         let engine = registry
             .connect(&database)

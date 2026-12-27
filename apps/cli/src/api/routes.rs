@@ -60,14 +60,18 @@ fn document(root: &Path) -> Result<Value, String> {
             }
         }
     }
-    let mut descriptors = services.into_iter().map(|(_, d)| d).collect::<Vec<_>>();
-    axvora_host::openapi::apply_named_resource_contracts(&mut descriptors, &names)
+    let descriptors = services.into_iter().map(|(_, d)| d).collect::<Vec<_>>();
+    let documentation = axvora_host::openapi::apply_named_resource_contracts(&descriptors, &names)
         .map_err(|error| error.to_string())?;
 
-    let title = application_name(root);
-    let version = application_version(root);
-    let doc = axvora_host::openapi::service_contract_document(&title, &version, &descriptors)
-        .map_err(|error| error.to_string())?;
+    let (title, version) = application_info(root)?;
+    let doc = axvora_host::openapi::service_contract_document_with_metadata(
+        &title,
+        &version,
+        &descriptors,
+        &documentation,
+    )
+    .map_err(|error| error.to_string())?;
     let mut value = serde_json::to_value(&doc).map_err(|error| error.to_string())?;
     // Manifest export describes declared service contracts only (no host health routes).
     if let Some(obj) = value.as_object_mut() {
@@ -167,41 +171,41 @@ pub(super) fn route_entries<'a>(
     Ok(entries)
 }
 
-fn application_name(root: &Path) -> String {
-    read_toml(root.join("axvora.toml"))
+fn application_info(root: &Path) -> Result<(String, String), String> {
+    let application = read_toml(&root.join("axvora.toml"))?;
+    let settings = application
         .as_ref()
-        .and_then(|config| config.get("application"))
-        .and_then(|application| application.get("name"))
+        .and_then(|config| config.get("application"));
+    let title = settings
+        .and_then(|settings| settings.get("name"))
         .and_then(toml::Value::as_str)
         .filter(|name| !name.trim().is_empty())
         .unwrap_or("AXVORA API")
-        .to_owned()
-}
-
-fn application_version(root: &Path) -> String {
-    // Prefer explicit application version, then Cargo package/workspace version.
-    if let Some(version) = read_toml(root.join("axvora.toml"))
-        .as_ref()
-        .and_then(|config| config.get("application"))
-        .and_then(|application| application.get("version"))
+        .to_owned();
+    if let Some(version) = settings
+        .and_then(|settings| settings.get("version"))
         .and_then(toml::Value::as_str)
-        .filter(|v| !v.trim().is_empty())
+        .filter(|version| !version.trim().is_empty())
     {
-        return version.to_owned();
+        return Ok((title, version.to_owned()));
     }
-    if let Some(version) = read_toml(root.join("Cargo.toml"))
+    let cargo = read_toml(&root.join("Cargo.toml"))?;
+    let version = cargo
         .as_ref()
         .and_then(cargo_package_version)
-    {
-        return version;
-    }
-    env!("CARGO_PKG_VERSION").to_owned()
+        .unwrap_or_else(|| env!("CARGO_PKG_VERSION").to_owned());
+    Ok((title, version))
 }
 
-fn read_toml(path: std::path::PathBuf) -> Option<toml::Value> {
-    fs::read_to_string(path)
-        .ok()
-        .and_then(|source| toml::from_str::<toml::Value>(&source).ok())
+fn read_toml(path: &Path) -> Result<Option<toml::Value>, String> {
+    let source = match fs::read_to_string(path) {
+        Ok(source) => source,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(error) => return Err(format!("{}: {error}", path.display())),
+    };
+    toml::from_str::<toml::Value>(&source)
+        .map(Some)
+        .map_err(|error| format!("{}: invalid TOML: {error}", path.display()))
 }
 
 fn cargo_package_version(value: &toml::Value) -> Option<String> {
@@ -219,3 +223,7 @@ fn cargo_package_version(value: &toml::Value) -> Option<String> {
         .and_then(toml::Value::as_str)
         .map(ToOwned::to_owned)
 }
+
+#[cfg(test)]
+#[path = "routes_tests.rs"]
+mod tests;

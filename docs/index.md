@@ -15,6 +15,7 @@ Documentation for the `axvora` framework repository.
 - [Implementation status](implementation-status.md) - what is implemented and
   what is verified, per requirement.
 - [Capability catalog](architecture/capabilities.md) - what the facade exposes.
+- [Module metadata v1](architecture/module-manifest-v1.md) - strict metadata validation and embedded-only trust boundary.
 - [Architecture rules](engineering/architecture-rules.md) - how to change it.
 
 ## Sections

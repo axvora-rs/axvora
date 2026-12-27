@@ -1,12 +1,11 @@
-use std::{
-    fs,
-    fs::OpenOptions,
-    io::Write,
-    path::{Path, PathBuf},
-    sync::atomic::{AtomicU64, Ordering},
-};
+use std::{fs, fs::OpenOptions, io::Write, path::Path};
 
-static TEMP_SEQUENCE: AtomicU64 = AtomicU64::new(0);
+mod atomic;
+pub(super) use atomic::{
+    atomic_write, atomic_write_if_unchanged, atomic_write_private, remove_file_if_unchanged,
+};
+#[cfg(test)]
+pub(super) use atomic::{write_atomic_with, write_atomic_with_partial_write_failure};
 
 pub(super) fn ensure_regular_file(path: &Path) -> Result<(), String> {
     let metadata =
@@ -111,119 +110,26 @@ pub(super) fn remove_created_directory(path: &Path, created: &fs::Metadata) -> s
                 "output directory was replaced before cleanup",
             ));
         }
+        fs::remove_dir_all(path)
     }
     #[cfg(windows)]
     {
-        use std::os::windows::fs::MetadataExt;
-        match (
-            created.volume_serial_number(),
-            created.file_index(),
-            current.volume_serial_number(),
-            current.file_index(),
-        ) {
-            (
-                Some(created_volume),
-                Some(created_index),
-                Some(current_volume),
-                Some(current_index),
-            ) if created_volume == current_volume && created_index == current_index => {}
-            (Some(_), Some(_), Some(_), Some(_)) => {
-                return Err(std::io::Error::new(
-                    std::io::ErrorKind::InvalidInput,
-                    "output directory was replaced before cleanup",
-                ));
-            }
-            _ => {
-                return Err(std::io::Error::new(
-                    std::io::ErrorKind::Unsupported,
-                    "filesystem did not provide an output directory identity",
-                ));
-            }
-        }
+        let _ = (path, created, current);
+        Err(std::io::Error::new(
+            std::io::ErrorKind::Unsupported,
+            "safe output directory identity checks are unavailable on Windows at the supported MSRV",
+        ))
     }
-    #[cfg(not(unix))]
+    #[cfg(not(any(unix, windows)))]
     {
-        #[cfg(not(windows))]
-        {
-            let _ = created;
-            return Err(std::io::Error::new(
-                std::io::ErrorKind::Unsupported,
-                "safe identity checks for output cleanup are unavailable on this platform",
-            ));
-        }
+        let _ = (path, created, current);
+        Err(std::io::Error::new(
+            std::io::ErrorKind::Unsupported,
+            "safe identity checks for output cleanup are unavailable on this platform",
+        ))
     }
-    fs::remove_dir_all(path)
 }
 
-pub(super) fn atomic_write(path: &Path, contents: &str) -> Result<(), std::io::Error> {
-    write_atomic(path, contents, false)
-}
-
-pub(super) fn atomic_write_private(path: &Path, contents: &str) -> std::io::Result<()> {
-    write_atomic(path, contents, true)
-}
-
-fn write_atomic(path: &Path, contents: &str, private: bool) -> std::io::Result<()> {
-    let metadata = fs::symlink_metadata(path);
-    let existing_permissions = match metadata {
-        Ok(metadata) if metadata.file_type().is_symlink() => {
-            return Err(std::io::Error::new(
-                std::io::ErrorKind::InvalidInput,
-                "refusing to write through symlink",
-            ));
-        }
-        Ok(metadata) if !metadata.is_file() => {
-            return Err(std::io::Error::new(
-                std::io::ErrorKind::InvalidInput,
-                "refusing to write non-regular file",
-            ));
-        }
-        Ok(metadata) => Some(metadata.permissions()),
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => None,
-        Err(error) => return Err(error),
-    };
-    let mut options = OpenOptions::new();
-    #[cfg(unix)]
-    if private {
-        use std::os::unix::fs::OpenOptionsExt;
-        options.mode(0o600);
-    }
-    let (temp, mut file) = loop {
-        let temp = temp_path(path);
-        match options.write(true).create_new(true).open(&temp) {
-            Ok(file) => break (temp, file),
-            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
-            Err(error) => return Err(error),
-        }
-    };
-    let write_result = file
-        .write_all(contents.as_bytes())
-        .and_then(|()| file.sync_all());
-    drop(file);
-    let result = write_result.and_then(|()| {
-        if let Some(permissions) = existing_permissions.filter(|_| !private) {
-            fs::set_permissions(&temp, permissions)?;
-        }
-        fs::rename(&temp, path)
-    });
-    if let Err(error) = result {
-        return match fs::remove_file(&temp) {
-            Ok(()) => Err(error),
-            Err(cleanup_error) if cleanup_error.kind() == std::io::ErrorKind::NotFound => {
-                Err(error)
-            }
-            Err(cleanup_error) => Err(std::io::Error::other(format!(
-                "{error}; failed to remove temporary file {}: {cleanup_error}",
-                temp.display()
-            ))),
-        };
-    }
-    Ok(())
-}
-
-fn temp_path(path: &Path) -> PathBuf {
-    let file_name = path.file_name().unwrap_or_default().to_string_lossy();
-    let sequence = TEMP_SEQUENCE.fetch_add(1, Ordering::Relaxed);
-    let name = format!(".{file_name}.{}.{sequence}.tmp", std::process::id());
-    path.with_file_name(name)
-}
+#[cfg(test)]
+#[path = "file_ops_tests.rs"]
+mod tests;

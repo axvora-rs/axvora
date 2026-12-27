@@ -83,8 +83,10 @@ this checkout; run `axvora --help` for the current surface.
 | 1 | Serve one HTTP endpoint | `cargo run -p example-minimal` (integration checkout) | [README quickstart](../README.md) |
 | 2 | Compose dependent services in one process | `cargo run -p example-modular-monolith` | [service communication](architecture/service-communication.md) |
 | 3 | Learn the developer loop | `axvora dev`, `axvora test`, `axvora build` | [developer workbench](developer-workbench.md) |
-| 4 | Add persistence and migrations | `axvora add database` then `axvora db migrate --service <name>` | [ADR 0002](adr/0002-database-provider-foundation.md) |
-| 5 | Add authentication | `axvora add auth` (optionally `--jwt`, `--oidc`, `--session`, `--csrf`) | [ADR 0005](adr/0005-http-security-guard.md) |
+| 4 | Add persistence and migrations | `axvora add database --dry-run`, `axvora add database`, `axvora db migrate --service <name>`, `axvora remove database <name>`, `axvora recover` (conflict-aware rollback of interrupted database composition) | [ADR 0002](adr/0002-database-provider-foundation.md) |
+| 5 | Add authentication | `axvora add auth` adds the deny-by-default API-key layer; JWT/OIDC/session/CSRF flags are reserved and fail explicitly until their wiring is implemented | [ADR 0005](adr/0005-http-security-guard.md) |
+| 6 | Add structured logging | `axvora add observability` enables the optional logging feature and wires the supported application entry point; removal preserves features and source it does not own | [Developer workbench](developer-workbench.md) |
+| 7 | Validate module metadata | `axvora module validate` checks the strict embedded-module metadata contract offline; validation does not load or execute module code | [Module metadata v1](architecture/module-manifest-v1.md) |
 | 6 | Scaffold a CRUD resource | `axvora resource scaffold accounts` | [developer workbench](developer-workbench.md) |
 | 7 | Inspect and exercise the API | `axvora api routes`, `axvora api openapi`, `axvora api request`, `axvora api test-draft` | [developer workbench](developer-workbench.md) |
 | 8 | Deploy | `axvora deploy dockerfile`, `axvora deploy compose`, `axvora deploy native` | [native deployment](native-deployment.md) |

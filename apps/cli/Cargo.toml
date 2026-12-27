@@ -22,10 +22,13 @@ axvora-crypto = { workspace = true, optional = true }
 axvora-host = { workspace = true, features = ["openapi"] }
 axvora-db.workspace = true
 http-body-util.workspace = true
+hmac = "0.12.1"
 hyper.workspace = true
 hyper-util.workspace = true
+getrandom = "0.3.4"
 serde.workspace = true
 serde_json.workspace = true
+sha2 = "0.10.9"
 sqlx = { workspace = true, optional = true }
 tokio.workspace = true
 toml.workspace = true
@@ -50,6 +53,11 @@ path = "tests/service_extraction.rs"
 name = "workbench_sqlite"
 path = "tests/workbench_sqlite.rs"
 required-features = ["sqlite-migrations"]
+
+[[test]]
+name = "workbench_postgres"
+path = "tests/workbench_postgres.rs"
+required-features = ["postgres-migrations"]
 
 [features]
 default = []
