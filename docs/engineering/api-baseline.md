@@ -1,9 +1,9 @@
 # Public API baseline
 
-Implements [V-ARCH-04](../../../note/vision/registry.json) evidence for
-"Interfaces are stable versioned and breaking changes are deliberate", together
-with [CONTRACT_VERSIONING.md](../../../CONTRACT_VERSIONING.md) and
-[API_STABILITY_REPORT.md](../../../API_STABILITY_REPORT.md).
+Implements V-ARCH-04 evidence for "Interfaces are stable, versioned, and
+breaking changes are deliberate". The local process and compatibility limits
+are described in the [API compatibility guide](api-compatibility.md) and the
+[version policy](../version-policy.md).
 
 ## Artifacts
 

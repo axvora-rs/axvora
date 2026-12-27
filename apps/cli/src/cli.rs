@@ -78,6 +78,21 @@ pub(super) enum Command {
         #[command(subcommand)]
         command: AddCommand,
     },
+    /// Remove one configured application capability.
+    Remove {
+        #[command(subcommand)]
+        command: RemoveCommand,
+    },
+    /// Recover an interrupted local composition transaction.
+    Recover {
+        #[arg(long, default_value = "Cargo.toml")]
+        manifest: PathBuf,
+    },
+    /// Validate AXVORA module metadata without loading code or artifacts.
+    Module {
+        #[command(subcommand)]
+        command: ModuleCommand,
+    },
     /// Validate the application configuration file.
     Config {
         #[command(subcommand)]
@@ -119,6 +134,15 @@ pub(super) enum Command {
     Deploy {
         #[command(subcommand)]
         command: DeployCommand,
+    },
+}
+
+#[derive(Debug, Subcommand)]
+pub(super) enum ModuleCommand {
+    /// Validate a strict versioned embedded-module metadata file.
+    Validate {
+        #[arg(long, default_value = "axvora-module.toml")]
+        file: PathBuf,
     },
 }
 
@@ -213,21 +237,24 @@ pub(super) enum AiCommand {
 pub(super) enum AddCommand {
     /// Configure authentication and authorization for the application.
     Auth {
-        /// Also enable JWT bearer verification (`auth-jwt`).
+        /// Reserved: JWT wiring is not implemented by this command.
         #[arg(long)]
         jwt: bool,
-        /// Also enable OIDC discovery and JWKS fetching (`auth-oidc-http`).
+        /// Reserved: OIDC wiring is not implemented by this command.
         #[arg(long)]
         oidc: bool,
-        /// Also enable cookie sessions (`session`).
+        /// Reserved: cookie-session wiring is not implemented by this command.
         #[arg(long)]
         session: bool,
-        /// Also enable double-submit CSRF protection (`csrf`).
+        /// Reserved: CSRF wiring is not implemented by this command.
         #[arg(long)]
         csrf: bool,
         /// Remove the generated wiring and managed facade features instead.
         #[arg(long, conflicts_with_all = ["jwt", "oidc", "session", "csrf"])]
         remove: bool,
+        /// Confirm that routes currently denied by generated auth may become public.
+        #[arg(long, requires = "remove")]
+        allow_public_routes: bool,
         #[arg(long, default_value = "axvora.toml")]
         file: PathBuf,
         #[arg(long, default_value = "Cargo.toml")]
@@ -246,11 +273,145 @@ pub(super) enum AddCommand {
         /// Attach the database to this service (defaults to the only enabled service).
         #[arg(long)]
         service: Option<String>,
+        /// Explicitly adopt a matching pre-existing database configuration.
+        #[arg(long)]
+        adopt_existing: bool,
+        /// Print a validated composition plan without changing files.
+        #[arg(long)]
+        dry_run: bool,
         #[arg(long, default_value = "axvora.toml")]
         file: PathBuf,
         #[arg(long, default_value = "Cargo.toml")]
         manifest: PathBuf,
     },
+    /// Configure structured logging through AXVORA Observability.
+    Observability {
+        /// Remove the generated logging initialization and features owned by AXVORA.
+        #[arg(long)]
+        remove: bool,
+        #[arg(long, default_value = "Cargo.toml")]
+        manifest: PathBuf,
+    },
+}
+
+#[derive(Debug, Subcommand)]
+pub(super) enum RemoveCommand {
+    /// Remove a database configuration and service references without deleting data.
+    Database {
+        name: String,
+        #[arg(long, default_value = "axvora.toml")]
+        file: PathBuf,
+        #[arg(long, default_value = "Cargo.toml")]
+        manifest: PathBuf,
+    },
+    /// Remove an AXVORA-owned provider integration after its instances are removed.
+    DatabaseProvider {
+        provider: String,
+        #[arg(long, default_value = "axvora.toml")]
+        file: PathBuf,
+        #[arg(long, default_value = "Cargo.toml")]
+        manifest: PathBuf,
+    },
+}
+
+#[cfg(test)]
+mod remove_command_tests {
+    use super::*;
+    use clap::Parser;
+
+    #[test]
+    fn parses_database_removal_with_explicit_paths() -> Result<(), Box<dyn std::error::Error>> {
+        let cli = Cli::try_parse_from([
+            "axvora",
+            "remove",
+            "database",
+            "local",
+            "--file",
+            "app.toml",
+            "--manifest",
+            "app/Cargo.toml",
+        ])?;
+        assert!(matches!(
+            cli.command,
+            Command::Remove {
+                command: RemoveCommand::Database { name, file, manifest }
+            } if name == "local"
+                && file.as_path() == std::path::Path::new("app.toml")
+                && manifest.as_path() == std::path::Path::new("app/Cargo.toml")
+        ));
+        Ok(())
+    }
+
+    #[test]
+    fn parses_database_provider_removal_with_explicit_paths()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let cli = Cli::try_parse_from([
+            "axvora",
+            "remove",
+            "database-provider",
+            "postgres",
+            "--file",
+            "app.toml",
+            "--manifest",
+            "app/Cargo.toml",
+        ])?;
+        assert!(matches!(
+            cli.command,
+            Command::Remove {
+                command: RemoveCommand::DatabaseProvider { provider, file, manifest }
+            } if provider == "postgres"
+                && file.as_path() == std::path::Path::new("app.toml")
+                && manifest.as_path() == std::path::Path::new("app/Cargo.toml")
+        ));
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod add_command_tests {
+    use super::*;
+    use clap::Parser;
+
+    #[test]
+    fn parses_explicit_database_adoption() -> Result<(), Box<dyn std::error::Error>> {
+        let cli = Cli::try_parse_from([
+            "axvora",
+            "add",
+            "database",
+            "--name",
+            "legacy",
+            "--provider",
+            "sqlite",
+            "--url",
+            "sqlite://legacy.db?mode=rwc",
+            "--adopt-existing",
+        ])?;
+        assert!(matches!(
+            cli.command,
+            Command::Add {
+                command: AddCommand::Database {
+                    adopt_existing: true,
+                    ..
+                }
+            }
+        ));
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod auth_command_tests {
+    use super::*;
+    use clap::Parser;
+
+    #[test]
+    fn public_route_confirmation_requires_auth_removal() {
+        assert!(Cli::try_parse_from(["axvora", "add", "auth", "--allow-public-routes"]).is_err());
+        assert!(
+            Cli::try_parse_from(["axvora", "add", "auth", "--remove", "--allow-public-routes"])
+                .is_ok()
+        );
+    }
 }
 
 #[cfg(feature = "crypto-config")]

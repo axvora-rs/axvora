@@ -3,14 +3,29 @@ use std::path::Path;
 pub(super) fn validate(root: &Path, database: &str, name: &str) -> Result<(), String> {
     let config = crate::config::load_application_config(&root.join("axvora.toml"))?;
     let db = crate::database::find_database(config.databases, database)?;
-    if db.provider_id().ok() != Some("sqlite") {
+    let provider = db.provider_id().map_err(|error| error.to_string())?;
+    if provider != "sqlite" {
         return Err("this resource template requires a configured SQLite database".into());
     }
     let dir = root.join("migrations");
-    if !dir.symlink_metadata().is_ok_and(|m| m.is_dir()) || name.len() > 63 {
-        return Err(
-            "use a project created with new --sqlite and a name up to 63 characters".into(),
-        );
+    let metadata = match dir.symlink_metadata() {
+        Ok(metadata) => metadata,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            return Err(format!(
+                "{} is missing; create the project migration directory before scaffolding a database resource",
+                dir.display()
+            ));
+        }
+        Err(error) => return Err(format!("{}: {error}", dir.display())),
+    };
+    if metadata.file_type().is_symlink() || !metadata.is_dir() {
+        return Err(format!(
+            "refusing unsafe migration directory: {}",
+            dir.display()
+        ));
+    }
+    if name.len() > 63 {
+        return Err("SQLite resource names must be at most 63 bytes".into());
     }
     Ok(())
 }
@@ -22,7 +37,8 @@ pub(super) fn migration(name: &str) -> String {
 }
 
 pub(super) const REPOSITORY: &str = r#"
-use crate::{database::{DatabaseHandle, sqlite::SqliteDatabase}, ServiceContext};
+use axvora_core::ServiceContext;
+use axvora_db::{DatabaseHandle, sqlite::SqliteDatabase};
 use std::sync::{Arc, OnceLock};
 use sqlx::SqlitePool;
 
@@ -93,4 +109,71 @@ pub(super) fn remove_pair(files: &[std::path::PathBuf]) -> Result<(), String> {
         std::fs::remove_file(file).map_err(|error| format!("{}: {error}", file.display()))?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::validate;
+    use std::{fs, path::Path};
+
+    fn project(root: &Path) -> Result<(), Box<dyn std::error::Error>> {
+        fs::write(
+            root.join("axvora.toml"),
+            "[application]\nname = \"sample\"\nenvironment = \"development\"\n\n[databases.local]\nurl = \"sqlite://local.db?mode=rwc\"\n",
+        )?;
+        Ok(())
+    }
+
+    #[test]
+    fn reports_a_missing_migration_directory_separately() -> Result<(), Box<dyn std::error::Error>>
+    {
+        let root = tempfile::tempdir()?;
+        project(root.path())?;
+        let error = match validate(root.path(), "local", "accounts") {
+            Ok(()) => return Err("missing migration directory must fail".into()),
+            Err(error) => error,
+        };
+        assert!(error.contains("migrations is missing"), "{error}");
+        Ok(())
+    }
+
+    #[test]
+    fn refuses_a_non_directory_migration_path() -> Result<(), Box<dyn std::error::Error>> {
+        let root = tempfile::tempdir()?;
+        project(root.path())?;
+        fs::write(root.path().join("migrations"), "developer data")?;
+        let error = match validate(root.path(), "local", "accounts") {
+            Ok(()) => return Err("a file cannot serve as the migration directory".into()),
+            Err(error) => error,
+        };
+        assert!(
+            error.contains("refusing unsafe migration directory"),
+            "{error}"
+        );
+        assert_eq!(
+            fs::read_to_string(root.path().join("migrations"))?,
+            "developer data"
+        );
+        Ok(())
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn refuses_a_symlinked_migration_directory() -> Result<(), Box<dyn std::error::Error>> {
+        let root = tempfile::tempdir()?;
+        let target = tempfile::tempdir()?;
+        project(root.path())?;
+        std::os::unix::fs::symlink(target.path(), root.path().join("migrations"))?;
+        let error = match validate(root.path(), "local", "accounts") {
+            Ok(()) => {
+                return Err("a symlink cannot establish a managed migration boundary".into());
+            }
+            Err(error) => error,
+        };
+        assert!(
+            error.contains("refusing unsafe migration directory"),
+            "{error}"
+        );
+        Ok(())
+    }
 }

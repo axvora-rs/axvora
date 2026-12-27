@@ -7,7 +7,7 @@ use std::{
 
 use tokio::time::sleep;
 
-type Snapshot = BTreeMap<PathBuf, (u64, Option<SystemTime>)>;
+type Snapshot = BTreeMap<PathBuf, (u64, SystemTime)>;
 
 pub(super) fn parse_ignore_paths(
     root: &Path,
@@ -102,7 +102,10 @@ pub(super) fn workspace_snapshot(
                     directories.push(path);
                 }
             } else if metadata.is_file() && watched_extension(&path) {
-                snapshot.insert(path, (metadata.len(), metadata.modified().ok()));
+                let modified = metadata.modified().map_err(|error| {
+                    format!("{}: cannot read modification time: {error}", path.display())
+                })?;
+                snapshot.insert(path, (metadata.len(), modified));
             }
         }
         if snapshot.len() > 25_000 || directories.len() > 2_000 {

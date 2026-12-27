@@ -1,7 +1,9 @@
 use std::{fs, path::Path};
 
+#[cfg(unix)]
+use super::process::wait_until_ready;
 use super::{
-    process::{parse_listen_address, wait_until_ready},
+    process::parse_listen_address,
     watch::{parse_ignore_paths, settle_changes, watched_extension, workspace_snapshot},
 };
 

@@ -41,3 +41,35 @@ providers or integrations that are not implemented.
   decide whether a caller may act.
 - In-memory implementations are for tests and single-process hosts. They must
   not be presented as durable providers.
+
+## Application modules
+
+The CLI Composition Engine is the mutation authority for the first official
+module operations. It composes database providers, deny-by-default
+authentication, and structured logging through typed internal definitions and
+the existing Cargo facade. Cargo remains the dependency resolver. Metadata v1
+describes official embedded modules but cannot execute activation hooks or
+load artifacts. Its trust declaration does not authenticate publishers.
+The metadata contract was derived after database, authentication, and
+observability integration. Its validator remains metadata-only; it is not an
+activation format for remote or community modules. The local transaction
+journal covers multi-file database, authentication, and observability changes,
+including removals, with conflict-aware recovery. General resource
+adoption/sharing provenance outside database instances, cross-platform crash
+qualification, and full provider/security qualification remain open. Database
+instances persist a local managed/adopted marker and a SHA-256 content digest;
+the marker records CLI-added service references, and removal refuses absent markers, content drift, developer-owned references, and multiple service references.
+The digest does not contain configuration values, and the marker is a local
+ownership assertion rather than publisher authentication. Git branch and HEAD snapshots
+reject stale plans and recovery across a changed checkout state. See
+[Module metadata v1](module-manifest-v1.md).
+
+ARCH-001 was measured against the current no-default-feature graphs. The
+facade graph contains 67 unique package/version entries and the minimal example
+contains 70; both include `axvora-db` and `axvora-host`, but neither includes
+SQLx. The host directly uses database configuration, catalog, and lifecycle
+types. The measured cost is the database contract crate and host coupling;
+SQLx/provider runtime crates are absent from both graphs. Removing the contract
+dependency requires a runtime API change, while the Composition Engine itself
+uses these contracts. The measured evidence does not justify a
+compatibility-breaking facade split for this slice.

@@ -14,11 +14,7 @@ use std::{
 #[test]
 fn dev_keeps_healthy_process_on_failure_and_recovers() {
     let parent = tempfile::tempdir().unwrap_or_else(|error| panic!("{error}"));
-    let target_dir = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .ancestors()
-        .nth(2)
-        .unwrap_or_else(|| panic!("CLI must be nested in the AXVORA workspace"))
-        .join("target");
+    let target_dir = parent.path().join("cargo-target");
     let output = Command::new(env!("CARGO_BIN_EXE_axvora"))
         .args(["new", "workbench-dev", "--directory"])
         .arg(parent.path())
@@ -107,7 +103,14 @@ fn run_dev_recovery_acceptance(project: &Path, target_dir: &Path) {
         "initial compiler failure ended supervision: {logs:?}"
     );
     fs::write(main, valid).unwrap_or_else(|error| panic!("{error}"));
-    wait_for_status(address, "/health/ready", 200, Duration::from_secs(30));
+    wait_for_status(
+        address,
+        "/health/ready",
+        200,
+        Duration::from_secs(30),
+        &output,
+        &mut logs,
+    );
 
     let library_path = project.join("src/lib.rs");
     let original = fs::read_to_string(&library_path)
@@ -253,12 +256,32 @@ fn http_get(address: SocketAddr, path: &str) -> std::io::Result<String> {
 }
 
 #[cfg(unix)]
-fn wait_for_status(address: SocketAddr, path: &str, status: u16, timeout: Duration) {
+fn wait_for_status(
+    address: SocketAddr,
+    path: &str,
+    status: u16,
+    timeout: Duration,
+    output: &Receiver<String>,
+    logs: &mut Vec<String>,
+) {
     let expected = format!(" {status} ");
     let deadline = Instant::now() + timeout;
     loop {
         if Instant::now() >= deadline {
-            panic!("{path} did not return HTTP {status} at {address}");
+            let failures = logs
+                .iter()
+                .filter(|line| {
+                    line.contains("error")
+                        || line.contains("failed")
+                        || line.contains("invalid metadata")
+                })
+                .take(8)
+                .map(|line| line.chars().take(500).collect::<String>())
+                .collect::<Vec<_>>();
+            panic!("{path} did not return HTTP {status} at {address}; dev errors: {failures:?}");
+        }
+        if let Ok(line) = output.recv_timeout(Duration::from_millis(10)) {
+            logs.push(line);
         }
         if http_get(address, path).is_ok_and(|response| {
             response
